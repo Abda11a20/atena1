@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Card from '../components/common/Card';
+import ThemeToggleIcon from '../components/common/ThemeToggleIcon';
+
+// Theme constants
+const THEME_KEY = 'atena-theme';
+const LANGUAGE_KEY = 'atena-language';
 
 // Icons
 const GlobeIcon = () => (
@@ -8,6 +13,26 @@ const GlobeIcon = () => (
         <circle cx="12" cy="12" r="10"></circle>
         <line x1="2" y1="12" x2="22" y2="12"></line>
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+);
+
+const SunIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+);
+
+const MoonIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
 );
 
@@ -45,9 +70,24 @@ const AlertCircleIcon = () => (
 
 const Settings = () => {
     const { t, i18n } = useTranslation();
+    const [theme, setTheme] = useState(() => {
+        const saved = localStorage.getItem(THEME_KEY);
+        return saved || 'light';
+    });
+
+    // Apply theme changes
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+    }, [theme]);
 
     const changeLanguage = (lang) => {
         i18n.changeLanguage(lang);
+        localStorage.setItem(LANGUAGE_KEY, lang);
+    };
+
+    const changeTheme = (newTheme) => {
+        setTheme(newTheme);
     };
 
     const purchaseRules = [
@@ -123,6 +163,106 @@ const Settings = () => {
                 <span style={{ fontSize: '1.5rem' }}>⚙️</span>
                 <h1 style={{ margin: 0 }}>{t('settings') || 'Settings'}</h1>
             </div>
+
+            {/* Theme Section */}
+            <Card style={{ marginBottom: '2rem', border: '1px solid var(--border-color)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+                    <div style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '10px',
+                        background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: 'white'
+                    }}>
+                        <ThemeToggleIcon theme={theme} />
+                    </div>
+                    <div>
+                        <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{t('appearance') || 'Appearance'}</h2>
+                        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                            {t('selectTheme') || 'Choose your preferred theme'}
+                        </p>
+                    </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                    <button
+                        onClick={() => changeTheme('light')}
+                        style={{
+                            flex: 1,
+                            padding: '1rem',
+                            borderRadius: '12px',
+                            border: theme === 'light' ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
+                            background: theme === 'light' ? 'rgba(59, 130, 246, 0.1)' : 'var(--surface-color)',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.75rem',
+                            transition: 'all 0.2s'
+                        }}
+                    >
+                        <span style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '50%',
+                            background: '#fef3c7',
+                            color: '#f59e0b'
+                        }}>
+                            <ThemeToggleIcon theme="light" />
+                        </span>
+                        <div style={{ textAlign: 'left' }}>
+                            <div style={{ fontWeight: 600 }}>{t('lightMode') || 'Light Mode'}</div>
+                            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                                {i18n.language === 'ar' ? 'مظهر فاتح' : 'Bright appearance'}
+                            </div>
+                        </div>
+                        {theme === 'light' && <CheckCircleIcon />}
+                    </button>
+
+                    <button
+                        onClick={() => changeTheme('dark')}
+                        style={{
+                            flex: 1,
+                            padding: '1rem',
+                            borderRadius: '12px',
+                            border: theme === 'dark' ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
+                            background: theme === 'dark' ? 'rgba(59, 130, 246, 0.1)' : 'var(--surface-color)',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.75rem',
+                            transition: 'all 0.2s'
+                        }}
+                    >
+                        <span style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '50%',
+                            background: '#1e293b',
+                            color: '#94a3b8'
+                        }}>
+                            <ThemeToggleIcon theme="dark" />
+                        </span>
+                        <div style={{ textAlign: 'left' }}>
+                            <div style={{ fontWeight: 600 }}>{t('darkMode') || 'Dark Mode'}</div>
+                            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                                {i18n.language === 'ar' ? 'مظهر داكن' : 'Dark appearance'}
+                            </div>
+                        </div>
+                        {theme === 'dark' && <CheckCircleIcon />}
+                    </button>
+                </div>
+            </Card>
 
             {/* Language Section */}
             <Card style={{ marginBottom: '2rem', border: '1px solid var(--border-color)' }}>

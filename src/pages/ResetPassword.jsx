@@ -4,7 +4,7 @@ import api from '../services/api';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import { useTranslation } from 'react-i18next';
-import logo from '../assets/3f63e402-92f6-445c-aca4-f253f6623195.jpg';
+const logo = '/3f63e402-92f6-445c-aca4-f253f6623195.jpg';
 
 // SVG Icons
 const EmailIcon = () => (
