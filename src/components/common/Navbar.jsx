@@ -234,13 +234,14 @@ const Navbar = () => {
                         <img
                             src="/assets/logo.jpg"
                             alt="Atena Logo"
-                            style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }}
+                            style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }}
+
                         />
                         <span style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>Atena</span>
                     </Link>
 
                     {/* Search */}
-                    <div className="search-container" style={{ flexGrow: 1, display: 'flex', justifyContent: 'center' }}>
+                    <div className="search-container" style={{ flexGrow: 1, display: 'flex', justifyContent: 'center', width: '100%' }}>
                         <SearchInput />
                     </div>
 
@@ -460,7 +461,7 @@ const Navbar = () => {
                     </div>
 
                     {/* Mobile Navigation Elements */}
-                    <div className="flex items-center show-mobile-flex" style={{ gap: '0.8rem', flexShrink: 0 }}>
+                    <div className="flex items-center show-mobile-flex" style={{ gap: '0.4rem', flexShrink: 0 }}>
 
                         {/* Profile Icon (Mobile) - Opens Profile Menu directly or Login if guest */}
                         {!user && (
@@ -582,7 +583,7 @@ const Navbar = () => {
                         <img
                             src="/assets/logo.jpg"
                             alt="Atena Logo"
-                            style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover' }}
+                            style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }}
                         />
                         <span style={{ fontSize: '1rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>Atena</span>
                     </Link>
@@ -728,6 +729,23 @@ const Navbar = () => {
                                 <span>{t('signup')}</span>
                             </Link>
                         </>
+                    )}
+
+                    {/* Add Sign Up button for mobile if not logged in (explicit addition) */}
+                    {!user && (
+                        <Link
+                            to="/signup"
+                            onClick={() => setMobileMenuOpen(false)}
+                            style={{
+                                ...mobileNavItemStyle,
+                                background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
+                                color: 'white',
+                                marginTop: '0.5rem'
+                            }}
+                        >
+                            <SignupIcon />
+                            <span>{t('signup')}</span>
+                        </Link>
                     )}
                 </div>
             </div>

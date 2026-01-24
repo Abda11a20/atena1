@@ -187,30 +187,44 @@ a:hover {
 }
 
 /* Mobile Responsive Grid Override */
+html {
+  font-size: 14px;
+}
+
+/* Mobile Responsiveness Improvements */
 @media (max-width: 768px) {
-  .products-grid {
-    display: grid !important;
+  .checkout-layout {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .product-details-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .product-details-layout>div:first-child {
+    /* Image Card */
+    position: static !important;
+  }
+
+  .product-details-layout>div:last-child {
+    /* Buy Box */
+    position: static !important;
+  }
+
+  .reviews-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .suggested-products-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px !important;
   }
 
-  .product-card {
-    border-radius: 12px !important;
-  }
-
-  .product-card h3 {
-    font-size: 0.9rem !important;
-  }
-
-  .product-card img {
-    height: 150px !important;
-  }
-
-  .container {
-    width: 95%;
-  }
-
-  html {
-    font-size: 14px;
+  .search-wrapper {
+    max-width: 100% !important;
   }
 }

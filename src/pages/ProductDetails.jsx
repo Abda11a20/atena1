@@ -592,7 +592,7 @@ const ProductDetails = () => {
                         <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '1rem' }}>
                             🔥 {t('youMightAlsoLike') || 'You might also like'}
                         </h2>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
+                        <div className="suggested-products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
                             {suggestedProducts.map(p => (
                                 <Link key={p._id} to={`/product/${p._id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                                     <Card style={{ padding: 0, overflow: 'hidden', transition: 'transform 0.2s' }}
@@ -694,7 +694,7 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
     const avgRating = reviews.length ? (reviews.reduce((sum, r) => sum + r.rate, 0) / reviews.length).toFixed(1) : '0.0';
 
     return (
-        <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '2rem' }}>
+        <div className="reviews-layout" style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '2rem' }}>
             {/* Left - Rating Summary */}
             <div>
                 <h3 style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '1rem' }}>{t('customerReviews') || 'Customer Reviews'}</h3>

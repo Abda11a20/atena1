@@ -169,7 +169,7 @@ const Checkout = () => {
                 <h1 style={{ margin: 0 }}>{t('checkout') || 'Checkout'}</h1>
             </div>
 
-            <div className="grid" style={{ gridTemplateColumns: '1fr 360px', gap: '1.5rem', alignItems: 'start' }}>
+            <div className="checkout-layout grid" style={{ gridTemplateColumns: '1fr 360px', gap: '1.5rem', alignItems: 'start' }}>
                 {/* Shipping Form */}
                 <Card style={{ border: '1px solid var(--border-color)' }}>
                     <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>

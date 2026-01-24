@@ -248,7 +248,7 @@ const Profile = () => {
 
                     {/* Profile Details */}
                     {!isEditing ? (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem' }}>
+                        <div className="profile-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem' }}>
                             <div style={{
                                 padding: '1rem',
                                 borderRadius: '12px',

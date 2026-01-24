@@ -52,8 +52,7 @@ const SearchInput = () => {
         const delayDebounceFn = setTimeout(() => {
             if (query.trim().length > 0) {
                 const filtered = allProducts.filter(p =>
-                    p.name?.toLowerCase().includes(query.toLowerCase()) ||
-                    p.description?.toLowerCase().includes(query.toLowerCase())
+                    p.name?.toLowerCase().startsWith(query.toLowerCase())
                 );
                 setSuggestions(filtered.slice(0, 6));
                 setShowSuggestions(true);
@@ -87,7 +86,7 @@ const SearchInput = () => {
     };
 
     return (
-        <div ref={wrapperRef} style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
+        <div ref={wrapperRef} className="search-wrapper" style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
             <form onSubmit={handleSubmit}>
                 <div style={{ position: 'relative' }}>
                     <span style={{
@@ -170,6 +169,22 @@ const SearchInput = () => {
                     ))}
                 </div>
             )}
+            <style>{`
+                @media (max-width: 768px) {
+                    .search-wrapper {
+                        max-width: 100% !important;
+                    }
+                    .search-suggestions {
+                        position: fixed !important;
+                        top: 60px !important;
+                        left: 10px !important;
+                        right: 10px !important;
+                        width: auto !important;
+                        max-height: 50vh !important;
+                        box-shadow: 0 10px 40px rgba(0,0,0,0.2) !important;
+                    }
+                }
+            `}</style>
         </div>
     );
 };
