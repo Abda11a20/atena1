@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import axios from 'axios';
 import api from '../services/api';
-import useAxios from './useAxios';
 
 /**
  * Custom hook for managing product data.
@@ -16,102 +16,77 @@ const useProducts = (initialFilters = {}) => {
         ...initialFilters
     });
 
-    // NOTE: The previous `Home.jsx` was fetching ALL products and filtering on client side.
-    // The user requirement says "Implement pagination on the frontend" but also "Prevent fetching unnecessary data".
-    // If backend supports pagination (query params), we should use it.
-    // Looking at api.js, there is no evidence of paginated endpoints used in `Home.jsx` (it was `api.get('/products/')`).
-    // However, `CategoryProducts` might use it. 
-    // If backend DOES NOT support pagination, we must fetch all and slice client-side.
-    // BUT, `useAxios` (and this hook) should ideally prepare for server-side pagination if possible.
-    // I will implement a mixed approach: assume endpoint MIGHT accept params, but if not, we handle client slicing if needed.
-    // Actually, `Home.jsx` fetched `productsRes.data.products` or similar.
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    const [pagination, setPagination] = useState({});
 
-    // Let's wrapping the API call.
-    const fetchToExecute = useCallback(async (currentFilters) => {
-        // Construct query string if backend supports it
-        // Assuming backend MIGHT support ?search=...&page=...
-        // If not, we fetch all and filter in memory (less ideal but safer for now if API is unknown).
-        // The user prompt: "Implement pagination on the frontend." implies backend might NOT have it.
-        // However, "Prevent fetching unnecessary data" implies backend SHOULD have it.
-        // I'll assume we try to send params, but if we get a full list, we client-paginate.
+    // Main Fetch Function with AbortController
+    const fetchProducts = useCallback(async (currentFilters, signal) => {
+        setLoading(true);
+        setError(null);
 
-        const params = {};
-        if (currentFilters?.page) params.page = currentFilters.page;
-        if (currentFilters?.limit) params.limit = currentFilters.limit; // Backend might use 'size'
-        if (currentFilters?.search) params.search = currentFilters.search;
-        if (currentFilters?.category) params.category = currentFilters.category;
+        try {
+            const params = {};
+            if (currentFilters?.page) params.page = currentFilters.page;
+            if (currentFilters?.limit) params.limit = currentFilters.limit;
+            if (currentFilters?.search) params.search = currentFilters.search;
+            if (currentFilters?.category) params.category = currentFilters.category;
 
-        // ADJUSTMENT: Home.jsx used to fetch ALL `/products/`.
-        // I will try to pass search/page params. If backend ignores them, it returns all.
-        // We will store everything in `allProducts` (if needed) or just trust the response.
+            // Pass the signal to axios
+            const response = await api.get('/products/', { params, signal });
 
-        return api.get('/products/', { params });
+            const raw = response.data?.data || response.data?.products || response.data || [];
+            const allItems = Array.isArray(raw) ? raw : [];
+
+            // Backend pagination support check
+            if (response.data?.pagination) {
+                setData(allItems);
+                setPagination(response.data.pagination);
+            } else {
+                // Client-side pagination fallback
+                const startIndex = (currentFilters.page - 1) * currentFilters.limit;
+                const endIndex = startIndex + currentFilters.limit;
+                setData(allItems.slice(startIndex, endIndex));
+
+                setPagination({
+                    currentPage: currentFilters.page,
+                    totalPages: Math.ceil(allItems.length / currentFilters.limit) || 1,
+                    totalItems: allItems.length,
+                    hasNextPage: currentFilters.page * currentFilters.limit < allItems.length,
+                    hasPrevPage: currentFilters.page > 1
+                });
+            }
+        } catch (err) {
+            // Ignore abort errors
+            if (err.name !== 'CanceledError' && !axios.isCancel(err)) {
+                console.error("Fetch error:", err);
+                setError(err.message || "Failed to load products");
+            }
+        } finally {
+            setLoading(false);
+        }
     }, []);
 
-    // Create a stable callback for useAxios
-    // Optimization: Only re-fetch when search or category changes. 
-    // Changing 'page' or 'limit' should NOT trigger a new network request.
-    const axiosFunc = useCallback(() => fetchToExecute(filters), [
-        fetchToExecute,
-        filters.search,
-        filters.category
-        // filters.page and filters.limit are EXCLUDED to prevent refetching
-    ]);
+    // Effect to trigger fetch when filters change
+    useEffect(() => {
+        const controller = new AbortController();
 
-    const { data: responseData, loading, error, execute } = useAxios(
-        axiosFunc,
-        [axiosFunc] // Re-run when filters change
-    );
+        fetchProducts(filters, controller.signal);
 
-    // If we want to debounce the search specifically, the Component should handle the debounce of the filter state update.
-    // This hook just reacts to filter changes.
-
-    // Calculate derived state
-    const products = useMemo(() => {
-        if (!responseData) return [];
-        // Handle different response structures
-        const raw = responseData.data || responseData.products || responseData || [];
-        const allItems = Array.isArray(raw) ? raw : [];
-
-        // Check if backend already paginated (SAFEGUARD)
-        if (responseData.pagination) {
-            return allItems;
-        }
-
-        // Client-side pagination implementation
-        const startIndex = (filters.page - 1) * filters.limit;
-        const endIndex = startIndex + filters.limit;
-        return allItems.slice(startIndex, endIndex);
-    }, [responseData, filters.page, filters.limit]);
-
-    // Pagination Metadata
-    const pagination = useMemo(() => {
-        // If backend provides metadata
-        if (responseData && responseData.pagination) {
-            return responseData.pagination;
-        }
-
-        // Client-side pagination metadata
-        const raw = responseData?.data || responseData?.products || responseData || [];
-        const totalItems = Array.isArray(raw) ? raw.length : 0;
-
-        return {
-            currentPage: filters.page,
-            totalPages: Math.ceil(totalItems / filters.limit) || 1,
-            totalItems: totalItems,
-            hasNextPage: filters.page * filters.limit < totalItems,
-            hasPrevPage: filters.page > 1
+        return () => {
+            controller.abort();
         };
-    }, [responseData, filters.page, filters.limit]);
+    }, [filters, fetchProducts]); // Stable dependencies
 
     return {
-        products,
+        products: data,
         loading,
         error,
         filters,
         setFilters,
         pagination,
-        refresh: execute
+        refresh: () => fetchProducts(filters) // Manual retry
     };
 };
 

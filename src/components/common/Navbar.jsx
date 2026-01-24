@@ -721,8 +721,11 @@ const Navbar = () => {
                                 onClick={() => setMobileMenuOpen(false)}
                                 style={{
                                     ...mobileNavItemStyle,
-                                    background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                                    color: 'white'
+                                    backgroundColor: 'var(--primary-color)',
+                                    backgroundImage: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
+                                    color: 'white',
+                                    marginTop: '0.5rem',
+                                    border: '1px solid var(--primary-color)'
                                 }}
                             >
                                 <SignupIcon />
@@ -731,22 +734,7 @@ const Navbar = () => {
                         </>
                     )}
 
-                    {/* Add Sign Up button for mobile if not logged in (explicit addition) */}
-                    {!user && (
-                        <Link
-                            to="/signup"
-                            onClick={() => setMobileMenuOpen(false)}
-                            style={{
-                                ...mobileNavItemStyle,
-                                background: 'linear-gradient(135deg, var(--primary-color), var(--primary-dark))',
-                                color: 'white',
-                                marginTop: '0.5rem'
-                            }}
-                        >
-                            <SignupIcon />
-                            <span>{t('signup')}</span>
-                        </Link>
-                    )}
+
                 </div>
             </div>
         </>

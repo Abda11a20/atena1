@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../../services/api';
 import { useTranslation } from 'react-i18next';
+import api from '../../services/api';
+import useDebounce from '../../hooks/useDebounce';
+import axios from 'axios';
 
 // Search Icon
 const SearchIcon = () => (
@@ -12,27 +14,77 @@ const SearchIcon = () => (
 );
 
 const SearchInput = () => {
-    const [query, setQuery] = useState('');
-    const [suggestions, setSuggestions] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
     const [allProducts, setAllProducts] = useState([]);
+    const [filteredProducts, setFilteredProducts] = useState([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(null);
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const wrapperRef = useRef(null);
+    const inputRef = useRef(null);
 
-    // Fetch all products on mount for local search
+    // Debounce search term to prevent API spam
+    const debouncedSearchTerm = useDebounce(searchTerm, 500);
+
+    // Fetch products when debounced search term changes
     useEffect(() => {
+        const controller = new AbortController();
+
         const fetchProducts = async () => {
+            if (!debouncedSearchTerm.trim()) {
+                setFilteredProducts([]);
+                return;
+            }
+
+            setIsLoading(true);
+            setError(null);
+
             try {
-                const { data } = await api.get('/products/');
-                setAllProducts(data.data || data.products || data || []);
-            } catch (error) {
-                console.error("Failed to fetch products", error);
+                // Fetch products that start with the query (or contains, depending on backend)
+                // Using 'search' param if backend supports it, otherwise fetching all and filtering
+                const response = await api.get('/products/', {
+                    params: { search: debouncedSearchTerm },
+                    signal: controller.signal
+                });
+
+                const data = response.data?.data || response.data?.products || response.data || [];
+                const products = Array.isArray(data) ? data : [];
+
+                // Client side filtering as fallback if backend ignores search param
+                // Filter: Name starts with query (case insensitive)
+                const filtered = products.filter(product =>
+                    product.name.toLowerCase().startsWith(debouncedSearchTerm.toLowerCase())
+                );
+
+                setFilteredProducts(filtered);
+                setShowSuggestions(true);
+            } catch (err) {
+                if (!axios.isCancel(err)) {
+                    console.error("Search error", err);
+                    setError("Failed to load results");
+                    setFilteredProducts([]);
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    setIsLoading(false);
+                }
             }
         };
-        fetchProducts();
-    }, []);
+
+        if (debouncedSearchTerm) {
+            fetchProducts();
+        } else {
+            setFilteredProducts([]);
+            setShowSuggestions(false);
+        }
+
+        return () => {
+            controller.abort();
+        };
+    }, [debouncedSearchTerm]);
+
 
     // Close suggestions when clicking outside
     useEffect(() => {
@@ -47,144 +99,179 @@ const SearchInput = () => {
         };
     }, [wrapperRef]);
 
-    // Local search with debounce
-    useEffect(() => {
-        const delayDebounceFn = setTimeout(() => {
-            if (query.trim().length > 0) {
-                const filtered = allProducts.filter(p =>
-                    p.name?.toLowerCase().startsWith(query.toLowerCase())
-                );
-                setSuggestions(filtered.slice(0, 6));
-                setShowSuggestions(true);
-            } else {
-                setSuggestions([]);
-                setShowSuggestions(false);
-            }
-        }, 300);
 
-        return () => clearTimeout(delayDebounceFn);
-    }, [query, allProducts]);
-
-    const getProductImage = (product) => {
-        if (product.Images && product.Images.length > 0 && product.Images[0].secure_url) {
-            return product.Images[0].secure_url;
-        }
-        return 'https://placehold.co/40x40?text=No';
-    };
-
-    const handleSelect = (product) => {
-        setQuery('');
-        setShowSuggestions(false);
-        navigate(`/product/${product._id || product.id}`);
-    };
-
-    const handleSubmit = (e) => {
+    const handleSearch = (e) => {
         e.preventDefault();
-        if (suggestions.length > 0) {
-            handleSelect(suggestions[0]);
+        if (searchTerm.trim()) {
+            setShowSuggestions(false);
+            navigate(`/?search=${encodeURIComponent(searchTerm.trim())}`);
+            // Optional: Blur input on mobile
+            if (inputRef.current) inputRef.current.blur();
         }
     };
+
+    const handleSuggestionClick = (productId) => {
+        navigate(`/product/${productId}`);
+        setShowSuggestions(false);
+        setSearchTerm('');
+    };
+
+    const isRtl = i18n.dir() === 'rtl';
 
     return (
-        <div ref={wrapperRef} className="search-wrapper" style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
-            <form onSubmit={handleSubmit}>
-                <div style={{ position: 'relative' }}>
-                    <span style={{
+        <div className="search-wrapper" ref={wrapperRef} style={{ width: '100%', maxWidth: '600px', position: 'relative' }}>
+            <form onSubmit={handleSearch} style={{ width: '100%', position: 'relative', display: 'flex', alignItems: 'center' }}>
+                <input
+                    ref={inputRef}
+                    type="text"
+                    placeholder={t('search_placeholder')}
+                    value={searchTerm}
+                    onChange={(e) => {
+                        setSearchTerm(e.target.value);
+                        if (!e.target.value.trim()) {
+                            setShowSuggestions(false);
+                        }
+                    }}
+                    onFocus={() => {
+                        if (searchTerm.trim() && filteredProducts.length > 0) {
+                            setShowSuggestions(true);
+                        }
+                    }}
+                    style={{
+                        width: '100%',
+                        padding: '0.8rem 1.2rem',
+                        paddingRight: isRtl ? '1.2rem' : '3rem',
+                        paddingLeft: isRtl ? '3rem' : '1.2rem',
+                        borderRadius: '50px',
+                        border: '1px solid var(--border-color)',
+                        background: 'var(--surface-color)',
+                        color: 'var(--text-primary)',
+                        fontSize: '0.95rem',
+                        transition: 'all 0.3s ease',
+                        boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
+                        outline: 'none'
+                    }}
+                />
+                <button
+                    type="submit"
+                    style={{
                         position: 'absolute',
-                        left: '12px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        color: 'var(--text-secondary)',
+                        right: isRtl ? 'auto' : '10px',
+                        left: isRtl ? '10px' : 'auto',
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--primary-color)',
+                        cursor: 'pointer',
+                        padding: '5px',
                         display: 'flex',
-                        alignItems: 'center'
-                    }}>
-                        <SearchIcon />
-                    </span>
-                    <input
-                        type="text"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder={t('search_placeholder') || 'Search products...'}
-                        onFocus={() => query.length > 0 && setShowSuggestions(true)}
-                        className="shiny-input"
-                        style={{
-                            width: '100%',
-                            padding: '0.5rem 1rem 0.5rem 2.5rem',
-                            borderRadius: '25px',
-                            /* Border handled by class in dark mode */
-                            background: 'var(--surface-color)',
-                            outline: 'none',
-                            transition: 'box-shadow 0.2s, border-color 0.2s',
-                            fontSize: '0.9rem',
-                            color: 'var(--text-primary)'
-                        }}
-                    />
-                </div>
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        transition: 'transform 0.2s'
+                    }}
+                    aria-label="Search"
+                >
+                    {isLoading ? (
+                        <div className="loading-spinner" style={{ width: '18px', height: '18px', border: '2px solid var(--primary-color)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }}></div>
+                    ) : (
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    )}
+                </button>
             </form>
-            {showSuggestions && suggestions.length > 0 && (
-                <div style={{
+
+            {/* Suggestions Dropdown */}
+            {showSuggestions && (searchTerm.trim().length > 0) && (
+                <div className="suggestions-dropdown glass" style={{
                     position: 'absolute',
-                    top: 'calc(100% + 8px)',
+                    top: '120%',
                     left: 0,
                     right: 0,
                     background: 'var(--surface-color)',
-                    border: '1px solid var(--border-color)',
                     borderRadius: '12px',
-                    padding: '0.5rem',
-                    maxHeight: '320px',
-                    overflowY: 'auto',
+                    boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
                     zIndex: 1000,
-                    boxShadow: '0 8px 25px rgba(0,0,0,0.15)'
+                    maxHeight: '400px',
+                    overflowY: 'auto',
+                    border: '1px solid var(--border-color)',
+                    padding: '0.5rem 0'
                 }}>
-                    {suggestions.map(product => (
-                        <div
-                            key={product._id || product.id}
-                            onClick={() => handleSelect(product)}
-                            style={{
-                                padding: '0.6rem',
-                                cursor: 'pointer',
-                                borderRadius: '8px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.75rem',
-                                transition: 'background 0.2s'
-                            }}
-                            onMouseEnter={(e) => e.currentTarget.style.background = 'var(--background-color)'}
-                            onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                        >
-                            <img
-                                src={getProductImage(product)}
-                                alt={product.name}
-                                style={{ width: 44, height: 44, borderRadius: '8px', objectFit: 'cover' }}
-                            />
-                            <div style={{ flex: 1, minWidth: 0 }}>
-                                <div style={{ fontWeight: 600, fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                    {product.name}
-                                </div>
-                                <div style={{ color: 'var(--primary-color)', fontSize: '0.85rem', fontWeight: 500 }}>
-                                    {product.finalPrice || product.price} EGP
+                    {error && (
+                        <div style={{ padding: '1rem', textAlign: 'center', color: 'red' }}>
+                            {t('networkErrorDesc') || 'Failed to load results'}
+                        </div>
+                    )}
+
+                    {!isLoading && !error && filteredProducts.length === 0 ? (
+                        <div style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                            {t('noResults')} "{searchTerm}"
+                        </div>
+                    ) : (
+                        filteredProducts.map(product => (
+                            <div
+                                key={product._id}
+                                onClick={() => handleSuggestionClick(product._id)}
+                                style={{
+                                    padding: '0.8rem 1rem',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '1rem',
+                                    cursor: 'pointer',
+                                    transition: 'background 0.2s',
+                                    borderBottom: '1px solid var(--border-color-light)'
+                                }}
+                                onMouseEnter={(e) => e.currentTarget.style.background = 'var(--background-color)'}
+                                onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                            >
+                                <img
+                                    src={product.mainImage?.secure_url || product.mainImage || '/placeholder.jpg'}
+                                    alt={product.name}
+                                    style={{
+                                        width: '40px',
+                                        height: '40px',
+                                        borderRadius: '8px',
+                                        objectFit: 'cover'
+                                    }}
+                                />
+                                <div style={{ flex: 1 }}>
+                                    <h4 style={{
+                                        margin: 0,
+                                        fontSize: '0.9rem',
+                                        color: 'var(--text-primary)',
+                                        fontWeight: 500
+                                    }}>
+                                        {product.name}
+                                    </h4>
+                                    <div style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '0.5rem',
+                                        marginTop: '0.2rem'
+                                    }}>
+                                        <span style={{
+                                            fontSize: '0.8rem',
+                                            color: 'var(--primary-color)',
+                                            fontWeight: 600
+                                        }}>
+                                            {product.finalPrice} {t('currency')}
+                                        </span>
+                                        {product.discount > 0 && (
+                                            <span style={{
+                                                fontSize: '0.75rem',
+                                                color: 'var(--text-secondary)',
+                                                textDecoration: 'line-through'
+                                            }}>
+                                                {product.price} {t('currency')}
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        ))
+                    )}
                 </div>
             )}
-            <style>{`
-                @media (max-width: 768px) {
-                    .search-wrapper {
-                        max-width: 100% !important;
-                    }
-                    .search-suggestions {
-                        position: fixed !important;
-                        top: 60px !important;
-                        left: 10px !important;
-                        right: 10px !important;
-                        width: auto !important;
-                        max-height: 50vh !important;
-                        box-shadow: 0 10px 40px rgba(0,0,0,0.2) !important;
-                    }
-                }
-            `}</style>
         </div>
     );
 };

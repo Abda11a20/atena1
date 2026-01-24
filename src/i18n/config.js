@@ -104,6 +104,7 @@ const resources = {
       "retry": "Retry",
       "oops": "Oops!",
       "networkErrorDesc": "Something went wrong while fetching data. Please check your connection and try again.",
+      "funnyNetworkError": "Oops! The system is down, try again in a bit 😴",
       "previous": "Previous",
       "page": "Page",
       "next": "Next",
@@ -437,6 +438,7 @@ const resources = {
       "retry": "إعادة المحاولة",
       "oops": "عفواً!",
       "networkErrorDesc": "حدث خطأ ما أثناء جلب البيانات. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.",
+      "funnyNetworkError": "عفوا السيستم وقع خلاص حاول كمان شويه 😴",
       "previous": "السابق",
       "page": "صفحة",
       "next": "التالي",
@@ -677,7 +679,7 @@ const resources = {
       "noResults": "نأسف، لا توجد نتائج مطابقة",
       "tryAgain": "حاول مرة أخرى",
       "pageNotFound": "الصفحة غير موجودة",
-      "allRightsReserved": "جميع الحقوق محفوظة © 2026 Atena",
+      "allRightsReserved": "جميع الحقوق محفوظة",
       "EGP": "ج.م",
       "currency": "جنيهاً"
     }

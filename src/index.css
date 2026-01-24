@@ -227,4 +227,17 @@ html {
   .search-wrapper {
     max-width: 100% !important;
   }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.8rem !important;
+  }
+}
+
+/* Base Products Grid (Desktop/Tablet) */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
 }

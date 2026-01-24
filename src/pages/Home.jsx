@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import axios from 'axios';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../services/api';
@@ -87,45 +88,56 @@ const Home = () => {
         setFilters(prev => ({ ...prev, search: debouncedSearch, page: 1 }));
     }, [debouncedSearch, setSearchParams, setFilters]);
 
+    // State for Static Data
+    const [staticDataLoading, setStaticDataLoading] = useState(true);
+    const [staticDataError, setStaticDataError] = useState(null);
+
     // Fetch Static Data (Categories & Coupons)
-    useEffect(() => {
-        const fetchStaticData = async () => {
-            try {
-                // Run in parallel but handle errors individually so one failure doesn't break the other
-                const [categoriesResult, couponsResult] = await Promise.allSettled([
-                    api.get('/category/?size=50'),
-                    api.get('/coupon/')
-                ]);
+    const fetchStaticData = useCallback(async (signal) => {
+        setStaticDataLoading(true);
+        setStaticDataError(null);
 
-                // Handle Categories
-                if (categoriesResult.status === 'fulfilled') {
-                    const categoriesRes = categoriesResult.value;
-                    setCategories(categoriesRes.data.data || categoriesRes.data.categories || categoriesRes.data || []);
-                } else {
-                    console.error("Failed to fetch categories", categoriesResult.reason);
-                }
+        try {
+            const [categoriesResult, couponsResult] = await Promise.allSettled([
+                api.get('/category/?size=50', { signal }),
+                api.get('/coupon/', { signal })
+            ]);
 
-                // Handle Coupons
-                if (couponsResult.status === 'fulfilled') {
-                    const couponsRes = couponsResult.value;
-                    const allCoupons = couponsRes.data.data || couponsRes.data.coupons || couponsRes.data || [];
-                    const activeCoupons = allCoupons.filter(coupon => {
-                        const now = new Date();
-                        return new Date(coupon.fromDate) <= now && now <= new Date(coupon.toDate);
-                    });
-                    setCoupons(activeCoupons);
-                } else {
-                    console.error("Failed to fetch coupons", couponsResult.reason);
-                }
-            } catch (error) {
-                console.error("Unexpected error in fetchStaticData", error);
-            } finally {
+            if (categoriesResult.status === 'fulfilled') {
+                const categoriesRes = categoriesResult.value;
+                setCategories(categoriesRes.data.data || categoriesRes.data.categories || categoriesRes.data || []);
+            } else {
+                console.error("Failed to fetch categories", categoriesResult.reason);
+            }
+
+            if (couponsResult.status === 'fulfilled') {
+                const couponsRes = couponsResult.value;
+                setCoupons(couponsRes.data.data || couponsRes.data || []);
+            } else {
+                console.error("Failed to fetch coupons", couponsResult.reason);
+            }
+
+            if (categoriesResult.status === 'rejected') {
+                throw new Error("Failed to load categories. Please try again.");
+            }
+
+        } catch (error) {
+            if (error.name !== 'CanceledError' && !axios.isCancel(error)) {
+                setStaticDataError(error.message || "Failed to connect to server");
+            }
+        } finally {
+            if (!signal?.aborted) {
+                setStaticDataLoading(false);
                 setInitialLoading(false);
             }
-        };
-
-        fetchStaticData();
+        }
     }, []);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        fetchStaticData(controller.signal);
+        return () => controller.abort();
+    }, [fetchStaticData]);
 
     const handlePageChange = (newPage) => {
         setFilters(prev => ({ ...prev, page: newPage }));
@@ -152,9 +164,10 @@ const Home = () => {
                         <h1 style={{
                             fontSize: '2.5rem',
                             marginBottom: '0',
-                            background: 'linear-gradient(to right, var(--primary-color), var(--primary-dark))',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent'
+                            color: 'var(--primary-color)',
+                            fontWeight: 'bold',
+                            background: 'none',
+                            WebkitTextFillColor: 'initial'
                         }}>
                             {t('browseOurSite')}
                         </h1>
@@ -418,13 +431,44 @@ const Home = () => {
                     📦 {searchTerm ? (t('searchResults') || 'Search Results') : (t('allProducts') || 'All Products')}
                 </h2>
 
-                {productsLoading ? (
+                {staticDataLoading ? (
+                    <div className="loading-container">
+                        <div className="logo-loader"></div>
+                    </div>
+                ) : staticDataError ? (
+                    <div style={{
+                        minHeight: '50vh',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '1rem',
+                        textAlign: 'center'
+                    }}>
+                        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>😴</div>
+                        <h3 style={{ fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                            {t('funnyNetworkError')}
+                        </h3>
+                        {/* More technical details if needed, but keeping it hidden for user friendliness as requested */}
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                            {staticDataError}
+                        </div>
+
+                        <button
+                            onClick={() => fetchStaticData(new AbortController().signal)}
+                            className="cta-button"
+                            style={{ padding: '0.8rem 2rem' }}
+                        >
+                            إعادة المحاولة
+                        </button>
+                    </div>
+                ) : productsLoading ? (
                     <div style={{ height: '400px' }}>
                         <LogoLoader />
                     </div>
                 ) : productsError ? (
                     <ErrorState
-                        message={productsError}
+                        message={t('funnyNetworkError')}
                         onRetry={() => window.location.reload()}
                     />
                 ) : products.length === 0 ? (
@@ -435,7 +479,7 @@ const Home = () => {
                     </div>
                 ) : (
                     <>
-                        <div className="products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '1rem' }}>
+                        <div className="products-grid">
                             {products.map((product) => (
                                 <ProductCard key={product._id} product={product} />
                             ))}
