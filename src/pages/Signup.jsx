@@ -4,7 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import { useTranslation } from 'react-i18next';
-const logo = '/3f63e402-92f6-445c-aca4-f253f6623195.jpg';
+const logo = '/assets/logo.jpg';
 
 // Home Icon
 const HomeIcon = () => (
@@ -150,36 +150,7 @@ const Signup = () => {
     return (
         <div className="container" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', position: 'relative' }}>
             {/* Home Button - Top Right */}
-            <Link
-                to="/"
-                style={{
-                    position: 'absolute',
-                    top: '20px',
-                    right: '20px',
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--primary-color)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'white',
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-                    transition: 'transform 0.2s, box-shadow 0.2s',
-                    zIndex: 10
-                }}
-                onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.1)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.25)';
-                }}
-                onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)';
-                    e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.15)';
-                }}
-                title="Go to Home"
-            >
-                <HomeIcon />
-            </Link>
+
 
             <Card style={{ width: '100%', maxWidth: '500px' }}>
                 {/* Logo Section */}
@@ -206,7 +177,7 @@ const Signup = () => {
                 <form onSubmit={handleSubmit}>
                     {/* Name Input with Icon */}
                     <div style={inputWrapperStyle}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Name</label>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('name')}</label>
                         <div style={{ position: 'relative' }}>
                             <span style={iconStyle}>
                                 <UserIcon />
@@ -219,14 +190,14 @@ const Signup = () => {
                                 style={inputStyle}
                                 onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                 onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                placeholder="Enter your name"
+                                placeholder={t('enterName')}
                             />
                         </div>
                     </div>
 
                     {/* Email Input with Icon */}
                     <div style={inputWrapperStyle}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Email</label>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('email')}</label>
                         <div style={{ position: 'relative' }}>
                             <span style={iconStyle}>
                                 <EmailIcon />
@@ -239,14 +210,14 @@ const Signup = () => {
                                 style={inputStyle}
                                 onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                 onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                placeholder="example@email.com"
+                                placeholder={t('enterEmail')}
                             />
                         </div>
                     </div>
 
                     {/* Phone Input with Icon */}
                     <div style={inputWrapperStyle}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Phone</label>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('phone')}</label>
                         <div style={{ position: 'relative' }}>
                             <span style={iconStyle}>
                                 <PhoneIcon />
@@ -259,14 +230,14 @@ const Signup = () => {
                                 style={inputStyle}
                                 onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                 onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                placeholder="+20 123 456 7890"
+                                placeholder={t('enterPhone')}
                             />
                         </div>
                     </div>
 
                     {/* Password Input with Icon and Eye Toggle */}
                     <div style={{ ...inputWrapperStyle, marginBottom: '0.5rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Password</label>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('password')}</label>
                         <div style={{ position: 'relative' }}>
                             <span style={iconStyle}>
                                 <LockIcon />
@@ -279,7 +250,7 @@ const Signup = () => {
                                 style={{ ...inputStyle, paddingRight: '44px' }}
                                 onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                 onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                placeholder="••••••••"
+                                placeholder={t('enterPassword')}
                             />
                             <button
                                 type="button"
@@ -341,7 +312,7 @@ const Signup = () => {
                     </Button>
                 </form>
                 <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.9rem' }}>
-                    Already have an account? <Link to="/login" style={{ color: 'var(--primary-color)', fontWeight: 600 }}>{t('login')}</Link>
+                    {t('haveAccount')} <Link to="/login" style={{ color: 'var(--primary-color)', fontWeight: 600 }}>{t('login')}</Link>
                 </div>
             </Card>
         </div>

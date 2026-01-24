@@ -68,9 +68,11 @@ const ProductDetails = () => {
     const { user } = useAuth();
     const navigate = useNavigate();
 
+    const { i18n } = useTranslation(); // Destructure i18n to access language
+
     // Calculate delivery date (4 days from now)
     const deliveryDate = new Date(Date.now() + 4 * 24 * 60 * 60 * 1000);
-    const formattedDeliveryDate = deliveryDate.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+    const formattedDeliveryDate = deliveryDate.toLocaleDateString(i18n.language === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' });
 
     useEffect(() => {
         fetchProduct();
@@ -189,7 +191,7 @@ const ProductDetails = () => {
                 </div>
 
                 {/* Main Product Section - 3 Column Layout */}
-                <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr 280px', gap: '1.5rem', marginBottom: '3rem' }}>
+                <div className="product-details-layout" style={{ display: 'grid', gridTemplateColumns: '320px 1fr 280px', gap: '1.5rem', marginBottom: '3rem' }}>
 
                     {/* Left - Product Image */}
                     <div>
@@ -234,7 +236,7 @@ const ProductDetails = () => {
                                     <span style={{ color: 'var(--primary-color)', fontSize: '0.9rem' }}>({reviewCount})</span>
                                 </>
                             ) : (
-                                <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>No reviews yet</span>
+                                <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{t('noReviewsYet') || 'No reviews yet'}</span>
                             )}
                         </div>
 
@@ -296,15 +298,15 @@ const ProductDetails = () => {
                         <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
                             <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                                 <TruckIcon />
-                                <div>Free Delivery</div>
+                                <div>{t('freeDelivery') || 'Free Delivery'}</div>
                             </div>
                             <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                                 <RefreshIcon />
-                                <div>Free Returns</div>
+                                <div>{t('freeReturns') || 'Free Returns'}</div>
                             </div>
                             <div style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                                 <ShieldIcon />
-                                <div>Secure Payment</div>
+                                <div>{t('securePayment') || 'Secure Payment'}</div>
                             </div>
                         </div>
 
@@ -374,35 +376,83 @@ const ProductDetails = () => {
                             }}>
                                 {product.size && (
                                     <div style={{ background: 'var(--surface-color)', padding: '0.75rem' }}>
-                                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>📏 Size</div>
+                                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>📏 {t('size') || 'Size'}</div>
                                         <div style={{ fontWeight: 500, fontSize: '0.9rem' }}>{product.size}</div>
                                     </div>
                                 )}
                                 {product.color && (
                                     <div style={{ background: 'var(--surface-color)', padding: '0.75rem' }}>
-                                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>🎨 Color</div>
+                                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>🎨 {t('color') || 'Color'}</div>
                                         <div style={{ fontWeight: 500, fontSize: '0.9rem' }}>{product.color}</div>
                                     </div>
                                 )}
                                 <div style={{ background: 'var(--surface-color)', padding: '0.75rem' }}>
-                                    <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>📦 Stock</div>
+                                    <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>📦 {t('productStock') || 'Stock'}</div>
                                     <div style={{ fontWeight: 500, fontSize: '0.9rem', color: product.quantity > 0 ? 'var(--success-color)' : 'var(--error-color)' }}>
-                                        {product.quantity > 0 ? `${product.quantity} available` : 'Out of Stock'}
+                                        {product.quantity > 0 ? `${product.quantity} ${t('available') || 'available'}` : t('outOfStock') || 'Out of Stock'}
                                     </div>
                                 </div>
                                 <div style={{ background: 'var(--surface-color)', padding: '0.75rem' }}>
-                                    <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>🚚 Delivery</div>
-                                    <div style={{ fontWeight: 500, fontSize: '0.9rem', color: 'var(--success-color)' }}>Free Shipping</div>
+                                    <div style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>🚚 {t('delivery') || 'Delivery'}</div>
+                                    <div style={{ fontWeight: 500, fontSize: '0.9rem', color: 'var(--success-color)' }}>{t('freeDelivery') || 'Free Shipping'}</div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* About this item */}
-                        <div>
-                            <h3 style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '1rem' }}>About this item</h3>
-                            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.9rem' }}>
+                        {/* About this item - Redesigned */}
+                        <div className="shiny-card" style={{
+                            marginTop: '2rem',
+                            padding: '1.5rem',
+                            borderRadius: '16px',
+                            position: 'relative',
+                            overflow: 'hidden'
+                        }}>
+                            <div style={{
+                                position: 'absolute',
+                                top: '-10px',
+                                right: '-10px',
+                                width: '60px',
+                                height: '60px',
+                                borderRadius: '50%',
+                                background: 'var(--primary-color)',
+                                opacity: 0.1
+                            }}></div>
+
+                            <h3 style={{
+                                fontWeight: 700,
+                                marginBottom: '1rem',
+                                fontSize: '1.2rem',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.5rem',
+                                color: 'var(--primary-color)'
+                            }}>
+                                <span style={{ fontSize: '1.5rem' }}>✨</span> {t('aboutThisItem') || 'About this Item'}
+                            </h3>
+
+                            <p style={{
+                                color: 'var(--text-primary)',
+                                lineHeight: 1.8,
+                                fontSize: '1rem',
+                                fontWeight: 400
+                            }}>
                                 {product.description}
                             </p>
+
+                            <div style={{
+                                marginTop: '1rem',
+                                display: 'flex',
+                                gap: '1rem',
+                                borderTop: '1px dashed var(--border-color)',
+                                paddingTop: '1rem'
+                            }}>
+                                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', background: 'var(--background-color)', padding: '0.2rem 0.6rem', borderRadius: '10px' }}>
+                                    SKU: {product._id?.slice(-6).toUpperCase()}
+                                </span>
+                                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', background: 'var(--background-color)', padding: '0.2rem 0.6rem', borderRadius: '10px' }}>
+                                    Category: {product.category?.name || 'General'}
+                                </span>
+                            </div>
                         </div>
                     </div>
 
@@ -415,28 +465,28 @@ const ProductDetails = () => {
                             </div>
 
                             <div style={{ color: 'var(--success-color)', fontSize: '0.8rem', marginBottom: '0.4rem' }}>
-                                ✓ FREE Returns
+                                ✓ {t('freeReturns') || 'FREE Returns'}
                             </div>
 
                             {/* Delivery Info */}
                             <div style={{ fontSize: '0.85rem', marginBottom: '0.75rem' }}>
-                                <span style={{ fontWeight: 500 }}>FREE delivery</span>{' '}
+                                <span style={{ fontWeight: 500 }}>{t('freeDelivery') || 'FREE delivery'}</span>{' '}
                                 <span style={{ fontWeight: 600 }}>{formattedDeliveryDate}</span>
                             </div>
 
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8rem', color: 'var(--primary-color)', marginBottom: '0.75rem' }}>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></svg>
-                                Delivering to your location
+                                {t('deliveringTo') || 'Delivering to your location'}
                             </div>
 
                             {/* Stock Status */}
                             <div style={{ fontSize: '1rem', color: product.quantity > 0 ? '#007600' : 'var(--error-color)', fontWeight: 500, marginBottom: '0.75rem' }}>
-                                {product.quantity > 0 ? 'In Stock' : 'Out of Stock'}
+                                {product.quantity > 0 ? (t('inStock') || 'In Stock') : (t('outOfStock') || 'Out of Stock')}
                             </div>
 
                             {/* Quantity */}
                             <div style={{ marginBottom: '0.75rem' }}>
-                                <label style={{ fontSize: '0.85rem' }}>Quantity: </label>
+                                <label style={{ fontSize: '0.85rem' }}>{t('quantity') || 'Quantity'}: </label>
                                 <select
                                     value={quantity}
                                     onChange={(e) => setQuantity(Number(e.target.value))}
@@ -460,103 +510,87 @@ const ProductDetails = () => {
                                 onClick={handleAddToCart}
                                 loading={adding}
                                 disabled={product.quantity === 0}
+                                className="btn-primary"
                                 style={{
                                     width: '100%',
-                                    marginBottom: '0.4rem',
-                                    background: '#ffd814',
-                                    color: '#0f1111',
-                                    border: 'none',
-                                    borderRadius: '20px',
+                                    marginBottom: '0.8rem',
+                                    borderRadius: '25px',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    gap: '0.4rem',
-                                    padding: '0.6rem',
-                                    fontSize: '0.9rem'
+                                    gap: '0.5rem',
+                                    padding: '0.8rem',
+                                    fontSize: '1rem',
+                                    fontWeight: 600,
+                                    border: 'none',
+                                    boxShadow: '0 4px 15px rgba(212, 149, 149, 0.3)' // Soft shadow for rose
                                 }}
                             >
-                                <CartIcon /> Add to Cart
+                                <CartIcon /> {t('addToCart') || 'Add to Cart'}
                             </Button>
 
                             {/* Buy Now Button */}
                             <Button
                                 onClick={handleBuyNow}
                                 disabled={product.quantity === 0}
+                                className="shiny-card" // Using shiny-card style for outlined/secondary effect logic or just distinct
                                 style={{
                                     width: '100%',
-                                    background: '#ffa41c',
-                                    color: '#0f1111',
-                                    border: 'none',
-                                    borderRadius: '20px',
-                                    padding: '0.6rem',
-                                    fontSize: '0.9rem'
+                                    borderRadius: '25px',
+                                    padding: '0.8rem',
+                                    fontSize: '1rem',
+                                    fontWeight: 600,
+                                    background: 'transparent',
+                                    border: '2px solid var(--primary-color)',
+                                    color: 'var(--primary-color)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center'
                                 }}
                             >
-                                Buy Now
+                                {t('buyNow') || 'Buy Now'}
                             </Button>
 
                             {/* Seller Info */}
-                            <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                                <div>Fulfilled by <span style={{ color: 'var(--primary-color)' }}>Atena</span></div>
-                                <div>Sold by <span style={{ color: 'var(--primary-color)' }}>Atena Store</span></div>
+                            <div style={{ marginTop: '1.5rem', padding: '1rem', background: 'var(--background-color)', borderRadius: '12px', fontSize: '0.85rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                                    <span style={{ color: 'var(--text-secondary)' }}>{t('fulfilledBy') || 'Fulfilled by'}</span>
+                                    <span style={{ fontWeight: 600, color: 'var(--primary-color)' }}>Atena</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                    <span style={{ color: 'var(--text-secondary)' }}>{t('soldBy') || 'Sold by'}</span>
+                                    <span style={{ fontWeight: 600, color: 'var(--primary-color)' }}>Atena Store</span>
+                                </div>
                             </div>
                         </Card>
                     </div>
                 </div>
 
-                {/* Related Products Section */}
-                {relatedProducts.length > 0 && (
-                    <div style={{ marginBottom: '3rem' }}>
-                        <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '1rem' }}>
-                            Products related to this item
-                        </h2>
-                        <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', paddingBottom: '1rem' }}>
-                            {relatedProducts.map(p => (
-                                <Link key={p._id} to={`/product/${p._id}`} style={{ textDecoration: 'none', color: 'inherit', flexShrink: 0 }}>
-                                    <div style={{ width: '160px' }}>
-                                        <div style={{
-                                            width: '160px',
-                                            height: '160px',
-                                            background: '#fff',
-                                            borderRadius: '8px',
-                                            marginBottom: '0.5rem',
-                                            overflow: 'hidden'
-                                        }}>
-                                            <img src={getProductImage(p)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                        </div>
-                                        <div style={{ fontSize: '0.8rem', lineHeight: 1.3, marginBottom: '0.2rem', height: '2.6em', overflow: 'hidden' }}>
-                                            {p.name}
-                                        </div>
-                                        {p.discount > 0 && (
-                                            <span style={{
-                                                background: '#cc0c39',
-                                                color: 'white',
-                                                padding: '0.1rem 0.3rem',
-                                                borderRadius: '4px',
-                                                fontSize: '0.65rem',
-                                                display: 'inline-block'
-                                            }}>
-                                                Limited time deal
-                                            </span>
-                                        )}
-                                        <div style={{ fontSize: '0.85rem' }}>
-                                            {p.discount > 0 && (
-                                                <span style={{ color: '#cc0c39', marginRight: '0.25rem' }}>-{p.discount}%</span>
-                                            )}
-                                            <span style={{ fontWeight: 500 }}>EGP {p.finalPrice || p.price}</span>
-                                        </div>
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                )}
+                {/* About this item - Redesigned & Moved out of the grid or kept in grid? 
+                    The grid layout has 3 cols. The middle col (center) ends at line 407. 
+                    Wait, I am replacing the Right Side (Buy Box) AND removing related products. 
+                    I need to be careful with the lines. 
+                    
+                    The Replacement below targets the Buy Box end AND unrelated products rendering. 
+                    Wait, "About this item" was in the CENTER column (line 401). 
+                    I should target that separately or check if I can do it all in one replace.
+                    The Replace block starts from "Add to Cart" (line 459 in orig) to end of Related Products (line 553).
+                    
+                    Ah, "About this item" is lines 401-406. That is BEFORE the Buy Box.
+                    
+                    Let's splits this into 2 edits. 
+                    Edit 1: "About this item" in Center Column.
+                    Edit 2: Buy Box Buttons & Remove Related Products.
+                    
+                    This call is for Edit 2 (Buttons & Remove Related).
+                */}
+
 
                 {/* Suggested Products Section */}
                 {suggestedProducts.length > 0 && (
                     <div style={{ marginBottom: '3rem' }}>
                         <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '1rem' }}>
-                            🔥 You might also like
+                            🔥 {t('youMightAlsoLike') || 'You might also like'}
                         </h2>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
                             {suggestedProducts.map(p => (
@@ -605,7 +639,7 @@ const ProductDetails = () => {
 
                 {/* Reviews Section */}
                 <div style={{ marginTop: '2rem' }}>
-                    <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '1.5rem' }}>Customer Reviews</h2>
+                    <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '1.5rem' }}>{t('customerReviews') || 'Customer Reviews'}</h2>
                     <ReviewsSection productId={id} reviews={reviews} fetchReviews={fetchReviews} />
                 </div>
             </div>
@@ -615,7 +649,7 @@ const ProductDetails = () => {
 
 // Reviews Component
 const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { user } = useAuth();
     const [newReview, setNewReview] = useState({ comment: '', rate: 5 });
     const [submitting, setSubmitting] = useState(false);
@@ -663,17 +697,17 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
         <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '2rem' }}>
             {/* Left - Rating Summary */}
             <div>
-                <h3 style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '1rem' }}>Customer Reviews</h3>
+                <h3 style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '1rem' }}>{t('customerReviews') || 'Customer Reviews'}</h3>
                 {reviews.length > 0 ? (
                     <>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
                             <div style={{ display: 'flex' }}>
                                 {[1, 2, 3, 4, 5].map(i => <StarIcon key={i} filled={i <= Math.round(Number(avgRating))} />)}
                             </div>
-                            <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{avgRating} out of 5</span>
+                            <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{avgRating} {t('outOf5') || 'out of 5'}</span>
                         </div>
                         <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '1rem' }}>
-                            {reviews.length} global ratings
+                            {reviews.length} {t('globalRatings') || 'global ratings'}
                         </div>
                         <div style={{ marginBottom: '1.5rem' }}>
                             {ratingCounts.map(({ star, percentage }) => (
@@ -689,7 +723,7 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
                     </>
                 ) : (
                     <div style={{ color: 'var(--text-secondary)', marginBottom: '1rem', fontSize: '0.9rem' }}>
-                        No reviews yet. Be the first!
+                        {t('noReviewsYet') || 'No reviews yet. Be the first!'}
                     </div>
                 )}
             </div>
@@ -698,14 +732,14 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
             <div>
                 {reviews.length === 0 ? (
                     <Card style={{ textAlign: 'center', padding: '1.5rem' }}>
-                        <p style={{ color: 'var(--text-secondary)' }}>No reviews yet. Be the first!</p>
+                        <p style={{ color: 'var(--text-secondary)' }}>{t('noReviewsYet') || 'No reviews yet. Be the first!'}</p>
                     </Card>
                 ) : (
                     <div style={{ marginBottom: '1.5rem' }}>
                         {reviews.map(review => (
                             <div key={review._id} style={{ paddingBottom: '1rem', marginBottom: '1rem', borderBottom: '1px solid var(--border-color)' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
-                                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'linear-gradient(135deg, #667eea, #764ba2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.75rem', fontWeight: 600 }}>
+                                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'linear-gradient(135deg, #d49595, #b87b7b)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.75rem', fontWeight: 600 }}>
                                         {getUserName(review).charAt(0).toUpperCase()}
                                     </div>
                                     <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{getUserName(review)}</span>
@@ -714,8 +748,8 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
                                     {[1, 2, 3, 4, 5].map(i => <StarIcon key={i} filled={i <= review.rate} />)}
                                 </div>
                                 <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
-                                    {new Date(review.createdAt || Date.now()).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
-                                    {' | '}<span style={{ color: '#c45500' }}>Verified Purchase</span>
+                                    {new Date(review.createdAt || Date.now()).toLocaleDateString(i18n.language === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
+                                    {' | '}<span style={{ color: '#c45500' }}>{t('verifiedPurchase') || 'Verified Purchase'}</span>
                                 </div>
                                 {review.comment && (
                                     <p style={{ color: 'var(--text-primary)', lineHeight: 1.5, fontSize: '0.9rem', marginBottom: '0.5rem' }}>{review.comment}</p>

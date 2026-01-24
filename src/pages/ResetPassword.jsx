@@ -4,7 +4,7 @@ import api from '../services/api';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import { useTranslation } from 'react-i18next';
-const logo = '/3f63e402-92f6-445c-aca4-f253f6623195.jpg';
+const logo = '/assets/logo.jpg';
 
 // SVG Icons
 const EmailIcon = () => (
@@ -189,7 +189,7 @@ const ResetPassword = () => {
                     <form onSubmit={handleSubmit}>
                         {/* Email Input with Icon */}
                         <div style={inputWrapperStyle}>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Email</label>
+                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('email')}</label>
                             <div style={{ position: 'relative' }}>
                                 <span style={iconStyle}>
                                     <EmailIcon />
@@ -202,14 +202,14 @@ const ResetPassword = () => {
                                     style={inputStyle}
                                     onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                     onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                    placeholder="example@email.com"
+                                    placeholder={t('enterEmail')}
                                 />
                             </div>
                         </div>
 
                         {/* OTP Input with Icon */}
                         <div style={inputWrapperStyle}>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>OTP Code</label>
+                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('otpCode') || 'OTP Code'}</label>
                             <div style={{ position: 'relative' }}>
                                 <span style={iconStyle}>
                                     <KeyIcon />
@@ -222,14 +222,14 @@ const ResetPassword = () => {
                                     style={inputStyle}
                                     onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                     onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                    placeholder="Enter 6-digit code"
+                                    placeholder={t('enterOTP')}
                                 />
                             </div>
                         </div>
 
                         {/* New Password Input with Icon and Eye Toggle */}
                         <div style={inputWrapperStyle}>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>New Password</label>
+                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>{t('newPassword')}</label>
                             <div style={{ position: 'relative' }}>
                                 <span style={iconStyle}>
                                     <LockIcon />
@@ -242,7 +242,7 @@ const ResetPassword = () => {
                                     style={{ ...inputStyle, paddingRight: '44px' }}
                                     onFocus={(e) => e.target.style.borderColor = 'var(--primary-color)'}
                                     onBlur={(e) => e.target.style.borderColor = 'var(--border-color)'}
-                                    placeholder="••••••••"
+                                    placeholder={t('enterPassword')}
                                 />
                                 <button
                                     type="button"

@@ -93,66 +93,66 @@ const Settings = () => {
     const purchaseRules = [
         {
             icon: '✅',
-            title: 'Verify Product Details',
-            description: 'Always check size, color, and specifications before adding to cart.'
+            title: t('rule1Title'),
+            description: t('rule1Desc')
         },
         {
             icon: '📍',
-            title: 'Accurate Shipping Address',
-            description: 'Ensure your delivery address is correct and complete to avoid delays.'
+            title: t('rule2Title'),
+            description: t('rule2Desc')
         },
         {
             icon: '💳',
-            title: 'Secure Payment',
-            description: 'We support Cash on Delivery. Payment is made upon receiving your order.'
+            title: t('rule3Title'),
+            description: t('rule3Desc')
         },
         {
             icon: '🎫',
-            title: 'Apply Coupons',
-            description: 'Enter valid coupon codes at checkout to get discounts on your order.'
+            title: t('rule4Title'),
+            description: t('rule4Desc')
         },
         {
             icon: '📦',
-            title: 'Order Confirmation',
-            description: 'You will receive order confirmation with tracking details via email.'
+            title: t('rule5Title'),
+            description: t('rule5Desc')
         },
         {
             icon: '🔄',
-            title: 'Return Policy',
-            description: 'Items can be returned within 14 days if unused and in original packaging.'
+            title: t('rule6Title'),
+            description: t('rule6Desc')
         }
     ];
 
     const receivingTips = [
         {
             icon: '📱',
-            title: 'Keep Your Phone Ready',
-            description: 'The delivery person will call you before arrival. Keep your phone accessible.'
+            title: t('tip1Title'),
+            description: t('tip1Desc')
         },
         {
             icon: '🔍',
-            title: 'Inspect Before Accepting',
-            description: 'Check the package for any visible damage before signing for delivery.'
+            title: t('tip2Title'),
+            description: t('tip2Desc')
         },
         {
             icon: '📝',
-            title: 'Verify Contents',
-            description: 'Open the package in front of the delivery person to verify all items are correct.'
+            title: t('tip3Title'),
+            description: t('tip3Desc')
         },
         {
             icon: '📸',
-            title: 'Document Issues',
-            description: 'If there\'s any problem, take photos and contact support immediately.'
+            title: t('tip4Title'),
+            description: t('tip4Desc')
         },
         {
             icon: '⏰',
-            title: 'Be Available',
-            description: 'Make sure someone is available at the delivery address during delivery hours.'
+            title: t('tip5Title'),
+            description: t('tip5Desc')
         },
         {
             icon: '💰',
-            title: 'Prepare Exact Amount',
-            description: 'For Cash on Delivery, have the exact amount ready to speed up the process.'
+            title: t('tip6Title'),
+            description: t('tip6Desc')
         }
     ];
 
@@ -271,7 +271,7 @@ const Settings = () => {
                         width: '40px',
                         height: '40px',
                         borderRadius: '10px',
-                        background: 'linear-gradient(135deg, #667eea, #764ba2)',
+                        background: 'linear-gradient(135deg, #d49595, #b87b7b)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',

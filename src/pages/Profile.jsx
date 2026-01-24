@@ -214,15 +214,13 @@ const Profile = () => {
                         borderBottom: '1px solid var(--border-color)',
                         marginBottom: '1.5rem'
                     }}>
-                        <div style={{
+                        <div className="shiny-avatar" style={{
                             width: '80px',
                             height: '80px',
                             borderRadius: '50%',
-                            background: 'linear-gradient(135deg, #667eea, #764ba2)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: 'white',
                             fontSize: '2rem',
                             fontWeight: 600,
                             flexShrink: 0
@@ -350,6 +348,7 @@ const Profile = () => {
                                             border: '1px solid var(--border-color)',
                                             fontSize: '1rem',
                                             background: 'var(--background-color)',
+                                            color: 'var(--text-primary)',
                                             transition: 'border-color 0.2s'
                                         }}
                                     />
@@ -403,6 +402,7 @@ const Profile = () => {
                                             border: '1px solid var(--border-color)',
                                             fontSize: '1rem',
                                             background: 'var(--background-color)',
+                                            color: 'var(--text-primary)',
                                             transition: 'border-color 0.2s'
                                         }}
                                     />
@@ -430,6 +430,7 @@ const Profile = () => {
                                             border: '1px solid var(--border-color)',
                                             fontSize: '1rem',
                                             background: 'var(--background-color)',
+                                            color: 'var(--text-primary)',
                                             transition: 'border-color 0.2s'
                                         }}
                                     />
@@ -497,16 +498,14 @@ const Profile = () => {
                                 e.currentTarget.style.boxShadow = '';
                             }}
                         >
-                            <div style={{
+                            <div className="shiny-avatar" style={{
                                 width: '50px',
                                 height: '50px',
                                 borderRadius: '12px',
-                                background: 'linear-gradient(135deg, #667eea, #764ba2)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                margin: '0 auto 0.75rem',
-                                color: 'white'
+                                margin: '0 auto 0.75rem'
                             }}>
                                 <ShoppingBagIcon />
                             </div>

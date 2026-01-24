@@ -1,33 +1,70 @@
 :root {
-  /* Premium Color Palette */
-  --primary-color: #6366f1; /* Indigo 500 */
-  --primary-hover: #4f46e5; /* Indigo 600 */
-  --secondary-color: #ec4899; /* Pink 500 */
-  --background-color: #f8fafc; /* Slate 50 */
+  /* Premium Color Palette - Rose Gold & Luxury */
+  --primary-color: #d49595;
+  /* Rose Gold Main */
+  --primary-hover: #b87b7b;
+  /* Darker Rose for Hover */
+  --secondary-color: #d49595;
+  /* Unified Primary */
+  --accent-color: #eec0c0;
+  /* Soft Pink */
+
+  --background-color: #f8fafc;
+  /* Slate 50 */
   --surface-color: #ffffff;
-  --text-primary: #1e293b; /* Slate 800 */
-  --text-secondary: #64748b; /* Slate 500 */
-  --border-color: #e2e8f0; /* Slate 200 */
+  --text-primary: #1e293b;
+  /* Slate 800 */
+  --text-secondary: #64748b;
+  /* Slate 500 */
+  --border-color: #e2e8f0;
+  /* Slate 200 */
   --success-color: #10b981;
   --error-color: #ef4444;
-  
+
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  
+
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
-  
+
   --font-family: 'Inter', system-ui, -apple-system, sans-serif;
   --transition-speed: 0.3s;
 }
 
 [data-theme='dark'] {
-  --background-color: #0f172a; /* Slate 900 */
-  --surface-color: #1e293b; /* Slate 800 */
-  --text-primary: #f1f5f9; /* Slate 100 */
-  --text-secondary: #94a3b8; /* Slate 400 */
-  --border-color: #334155; /* Slate 700 */
+  --background-color: #0b0f19;
+  /* Deep Cosmic Blue */
+  --surface-color: #151b2b;
+  /* Dark Blue-Grey Surface */
+  --primary-color: #8B5CF6;
+  /* Moon Violet */
+  --primary-hover: #7C3AED;
+  /* Deep Violet */
+  --text-primary: #f1f5f9;
+  /* Starlight White */
+  --text-secondary: #94a3b8;
+  /* Nebula Grey */
+  --border-color: #2e3545;
+  /* Cosmic Border */
+}
+
+/* Nebula Button Effect - "Embroidered" Gradient */
+[data-theme='dark'] .btn-primary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #38bdf8 100%);
+  /* Violet to Light Blue */
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  /* Violet Glow */
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  /* Subtle Blue Border */
+  font-weight: 600;
+}
+
+[data-theme='dark'] .btn-primary:hover {
+  background: linear-gradient(135deg, #7C3AED 0%, #0284c7 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
 }
 
 * {
@@ -139,6 +176,128 @@ body[dir="rtl"] {
 }
 
 [data-theme='dark'] .glass {
-  background: rgba(30, 41, 59, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(11, 15, 25, 0.85);
+  /* Deep Cosmic Blue tint */
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  /* Subtle Violet Border */
+  backdrop-filter: blur(12px);
+}
+
+/* Specific overrides for Product Backgrounds in Deep Dark Mode */
+[data-theme='dark'] .product-card {
+  background-color: var(--surface-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme='dark'] .product-card h3,
+[data-theme='dark'] .product-card div,
+[data-theme='dark'] .product-card span {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .product-card .text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+/* --- Lightning/Shiny Effects for Galaxy Theme --- */
+
+/* 1. Shiny Input (Search) */
+[data-theme='dark'] .shiny-input {
+  /* Gradient Border Trick using background-origin */
+  border: 2px solid transparent !important;
+  background-image: linear-gradient(var(--surface-color), var(--surface-color)),
+    linear-gradient(135deg, #8B5CF6, #38bdf8) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+
+  /* Lightning Glow */
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.25) !important;
+  color: #ffffff !important;
+}
+
+[data-theme='dark'] .shiny-input::placeholder {
+  color: #a0a0a0 !important;
+  font-weight: 500;
+}
+
+/* 2. Shiny Product Card & Categories (Lightning Borders) */
+[data-theme='dark'] .shiny-card,
+[data-theme='dark'] .product-card,
+[data-theme='dark'] .category-card {
+  border: 1px solid transparent !important;
+  background-image: linear-gradient(var(--surface-color), var(--surface-color)),
+    linear-gradient(135deg, #8B5CF6, #38bdf8) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+
+  /* Subtle Pulse Glow */
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15) !important;
+}
+
+[data-theme='dark'] .shiny-card:hover,
+[data-theme='dark'] .product-card:hover,
+[data-theme='dark'] .category-card:hover {
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.4) !important;
+  /* brighter blue glow on hover */
+  transform: translateY(-5px);
+}
+
+/* 3. Coupon Section Fixes */
+[data-theme='dark'] .coupon-section-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .coupon-card {
+  background: var(--surface-color) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+[data-theme='dark'] .coupon-card h3 {
+  color: var(--primary-color) !important;
+}
+
+/* 4. Cart Page Fixes */
+[data-theme='dark'] .shiny-summary {
+  background: var(--surface-color) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.15) !important;
+}
+
+[data-theme='dark'] .quantity-btn {
+  background: var(--background-color) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+[data-theme='dark'] .quantity-btn:not(:disabled):hover {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* 5. Shiny Avatar (Profile Icon) */
+.shiny-avatar {
+  background: linear-gradient(135deg, #d49595, #b87b7b);
+  /* Default Rose */
+  color: white;
+  border: none;
+}
+
+[data-theme='dark'] .shiny-avatar {
+  background: linear-gradient(135deg, #8B5CF6, #38bdf8) !important;
+  /* Galaxy Gradient */
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+}
+
+/* 6. Shiny Badge (Notifications/Cart) */
+.shiny-badge {
+  background: var(--secondary-color);
+  /* Default Rose */
+  color: white;
+}
+
+[data-theme='dark'] .shiny-badge {
+  background: linear-gradient(135deg, #8B5CF6, #38bdf8) !important;
+  /* Galaxy Gradient */
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
 }

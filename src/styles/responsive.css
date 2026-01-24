@@ -1,0 +1,599 @@
+/* ========================================
+   Responsive CSS for Atena E-commerce
+   Breakpoints: 768px (tablet), 480px (mobile)
+======================================== */
+
+/* ========================================
+   NAVBAR RESPONSIVE
+======================================== */
+
+/* Desktop: Hide hamburger menu */
+.hamburger-menu {
+    display: none;
+}
+
+.mobile-nav-overlay {
+    display: none;
+}
+
+/* Desktop: Show desktop nav items */
+.desktop-nav-item {
+    display: flex;
+}
+
+/* Mobile: Show hamburger, hide desktop items */
+@media (max-width: 768px) {
+    .hamburger-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        margin-left: 0.5rem;
+    }
+
+    .hamburger-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .hamburger-icon span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--text-primary);
+        transition: all 0.3s ease;
+        border-radius: 2px;
+    }
+
+    .hamburger-icon.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger-icon.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-icon.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Hide desktop nav items on mobile */
+    .desktop-nav-item {
+        display: none !important;
+    }
+
+    /* Mobile navigation overlay */
+    .mobile-nav-overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-nav-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Mobile navigation menu */
+    .mobile-nav-menu {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 280px;
+        height: 100%;
+        background: var(--surface-color);
+        z-index: 999;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+        overflow-y: auto;
+    }
+
+    .mobile-nav-menu.open {
+        right: 0;
+    }
+
+    .mobile-nav-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .mobile-nav-close {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+    }
+
+    .mobile-nav-items {
+        padding: 1rem;
+    }
+
+    .mobile-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        color: var(--text-primary);
+        text-decoration: none;
+        border-radius: 10px;
+        margin-bottom: 0.5rem;
+        transition: background 0.2s;
+    }
+
+    .mobile-nav-item:hover {
+        background: var(--background-color);
+    }
+
+    .mobile-nav-item svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Navbar container adjustments */
+    nav .container {
+        padding: 0 0.5rem;
+    }
+
+    /* Search input adjustments */
+    .search-container {
+        flex: 1;
+        max-width: none;
+        margin: 0 0.5rem;
+    }
+
+    .search-container input {
+        font-size: 14px;
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ========================================
+   PRODUCT GRID RESPONSIVE
+======================================== */
+
+/* Products grid - 2 columns on mobile */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+/* ========================================
+   CATEGORY GRID RESPONSIVE
+======================================== */
+
+/* Categories grid - 3 columns always, but smaller on mobile */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    justify-items: center;
+}
+
+@media (max-width: 768px) {
+    .categories-grid {
+        gap: 1rem;
+    }
+
+    .category-circle {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    .category-icon {
+        font-size: 1.5rem !important;
+    }
+
+    .category-name {
+        font-size: 0.75rem !important;
+    }
+
+    .category-count {
+        font-size: 0.65rem !important;
+        padding: 0.15rem 0.5rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-grid {
+        gap: 0.5rem;
+    }
+
+    .category-circle {
+        width: 55px !important;
+        height: 55px !important;
+    }
+
+    .category-icon {
+        font-size: 1.2rem !important;
+    }
+
+    .category-name {
+        font-size: 0.65rem !important;
+    }
+
+    .category-count {
+        display: none;
+    }
+}
+
+/* ========================================
+   HERO CAROUSEL RESPONSIVE
+======================================== */
+
+.hero-carousel {
+    height: 550px;
+}
+
+@media (max-width: 768px) {
+    .hero-carousel {
+        height: 350px;
+        border-radius: 12px;
+    }
+
+    .carousel-content {
+        bottom: 30px !important;
+        left: 20px !important;
+    }
+
+    .carousel-title {
+        font-size: 1.5rem !important;
+    }
+
+    .carousel-subtitle {
+        font-size: 0.9rem !important;
+    }
+
+    .carousel-arrow {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .carousel-dots {
+        bottom: 15px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-carousel {
+        height: 280px;
+    }
+
+    .carousel-title {
+        font-size: 1.2rem !important;
+    }
+
+    .carousel-subtitle {
+        font-size: 0.8rem !important;
+        display: none;
+    }
+}
+
+/* ========================================
+   PROMO CARDS RESPONSIVE
+======================================== */
+
+.promo-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .promo-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .promo-card {
+        height: 220px !important;
+    }
+}
+
+/* ========================================
+   CART PAGE RESPONSIVE
+======================================== */
+
+.cart-layout {
+    display: flex;
+    gap: 2rem;
+}
+
+.cart-items {
+    flex: 1;
+}
+
+.cart-summary {
+    width: 350px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .cart-layout {
+        flex-direction: column;
+    }
+
+    .cart-summary {
+        width: 100%;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item-image {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+/* ========================================
+   CHECKOUT PAGE RESPONSIVE
+======================================== */
+
+.checkout-layout {
+    display: flex;
+    gap: 2rem;
+}
+
+.checkout-form {
+    flex: 1;
+}
+
+.checkout-summary {
+    width: 350px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        flex-direction: column;
+    }
+
+    .checkout-summary {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   PRODUCT DETAILS RESPONSIVE
+======================================== */
+
+.product-details-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 280px;
+    gap: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .product-details-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .product-details-layout>div:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-details-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .product-gallery,
+    .product-info {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   PROFILE PAGE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .profile-layout {
+        flex-direction: column;
+    }
+
+    .profile-sidebar {
+        width: 100%;
+    }
+
+    .profile-content {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   ORDERS PAGE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-card {
+        padding: 1rem;
+    }
+}
+
+/* ========================================
+   SETTINGS PAGE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .settings-layout {
+        flex-direction: column;
+    }
+
+    .settings-sidebar {
+        width: 100%;
+    }
+
+    .settings-content {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   AUTH PAGES RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 1rem;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
+
+    .auth-logo {
+        width: 60px !important;
+        height: 60px !important;
+    }
+}
+
+/* ========================================
+   ADMIN PAGES RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .admin-dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .admin-table {
+        overflow-x: auto;
+    }
+
+    .admin-form {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   GENERAL RESPONSIVE UTILITIES
+======================================== */
+
+/* Container padding */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Section headers */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Buttons */
+@media (max-width: 768px) {
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Cards */
+@media (max-width: 768px) {
+    .product-card-image {
+        height: 150px !important;
+    }
+
+    .product-card-title {
+        font-size: 0.85rem !important;
+    }
+
+    .product-card-price {
+        font-size: 1rem !important;
+    }
+
+    .product-card-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Hide on mobile */
+.hide-mobile {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Show only on mobile */
+.show-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .show-mobile {
+        display: block;
+    }
+}
+
+/* Flex show on mobile */
+.show-mobile-flex {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .show-mobile-flex {
+        display: flex;
+    }
+}

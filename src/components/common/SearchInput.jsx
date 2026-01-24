@@ -107,19 +107,18 @@ const SearchInput = () => {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('search_placeholder') || 'Search products...'}
                         onFocus={() => query.length > 0 && setShowSuggestions(true)}
+                        className="shiny-input"
                         style={{
                             width: '100%',
                             padding: '0.5rem 1rem 0.5rem 2.5rem',
                             borderRadius: '25px',
-                            border: '1px solid var(--border-color)',
+                            /* Border handled by class in dark mode */
                             background: 'var(--surface-color)',
                             outline: 'none',
                             transition: 'box-shadow 0.2s, border-color 0.2s',
                             fontSize: '0.9rem',
                             color: 'var(--text-primary)'
                         }}
-                        onFocusCapture={(e) => e.target.style.borderColor = 'var(--primary-color)'}
-                        onBlurCapture={(e) => e.target.style.borderColor = 'var(--border-color)'}
                     />
                 </div>
             </form>

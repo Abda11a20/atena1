@@ -16,7 +16,7 @@ const Loading = ({ size = 120, text }) => {
                 animation: 'pulse 1.5s ease-in-out infinite'
             }}>
                 <img
-                    src="/3f63e402-92f6-445c-aca4-f253f6623195.jpg"
+                    src="/assets/logo.jpg"
                     alt="Atena"
                     style={{
                         width: '100%',

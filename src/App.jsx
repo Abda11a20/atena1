@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { useTranslation } from 'react-i18next';
 
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -29,9 +30,13 @@ import CategoryProducts from './pages/CategoryProducts';
 import Settings from './pages/Settings';
 
 // Placeholder Pages for now
-const NotFound = () => <div className="container" style={{ padding: '2rem' }}><h1>404 Not Found</h1></div>;
+const NotFound = () => {
+  const { t } = useTranslation();
+  return <div className="container" style={{ padding: '2rem', textAlign: 'center' }}><h1>404 - {t('pageNotFound')}</h1></div>;
+};
 
 const Layout = ({ children }) => {
+  const { t } = useTranslation();
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar />
@@ -40,7 +45,7 @@ const Layout = ({ children }) => {
       </main>
       <footer style={{ background: 'var(--surface-color)', padding: '2rem 0', marginTop: 'auto', borderTop: '1px solid var(--border-color)' }}>
         <div className="container" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
-          &copy; {new Date().getFullYear()} Atena. All rights reserved.
+          &copy; {new Date().getFullYear()} Atena. {t('allRightsReserved')}.
         </div>
       </footer>
     </div>

@@ -40,6 +40,12 @@ export const CartProvider = ({ children }) => {
             setCartItems(products);
             setCartTotal(calculateTotal(products));
         } catch (error) {
+            // 404 means no cart exists for this user yet, which is fine.
+            if (error.response && error.response.status === 404) {
+                setCartItems([]);
+                setCartTotal(0);
+                return;
+            }
             console.error("Failed to fetch cart", error);
             setCartItems([]);
             setCartTotal(0);
