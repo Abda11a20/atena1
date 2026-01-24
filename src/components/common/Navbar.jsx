@@ -463,74 +463,48 @@ const Navbar = () => {
                     <div className="flex items-center show-mobile-flex" style={{ gap: '0.8rem', flexShrink: 0 }}>
 
                         {/* Profile Icon (Mobile) - Opens Profile Menu directly or Login if guest */}
-                        {user ? (
-                            <div className="profile-dropdown" style={{ position: 'relative' }}>
+                        {!user && (
+                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                                {/* Language Toggle */}
                                 <button
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setShowProfileMenu(!showProfileMenu);
-                                    }}
-                                    className="shiny-avatar"
+                                    onClick={toggleLanguage}
                                     style={{
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        width: '36px',
-                                        height: '36px',
+                                        width: '32px',
+                                        height: '32px',
                                         padding: 0,
-                                        borderRadius: '50%',
-                                        cursor: 'pointer',
-                                        marginLeft: '0.5rem',
-                                        transition: 'all 0.2s',
-                                        fontSize: '0.9rem',
-                                        fontWeight: 600
-                                    }}
-                                    title={user.name}
-                                >
-                                    {getInitials(user.name)}
-                                </button>
-                                {/* Dropdown Menu (Reused from desktop) */}
-                                {showProfileMenu && (
-                                    <div style={{
-                                        position: 'absolute',
-                                        top: '120%',
-                                        right: '-10px',
-                                        marginTop: '0.5rem',
                                         background: 'var(--surface-color)',
                                         border: '1px solid var(--border-color)',
-                                        borderRadius: '12px',
-                                        boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
-                                        minWidth: '200px',
-                                        overflow: 'hidden',
-                                        zIndex: 1000
-                                    }}>
-                                        <div style={{
-                                            padding: '1rem',
-                                            borderBottom: '1px solid var(--border-color)',
-                                            background: 'var(--background-color)'
-                                        }}>
-                                            <p style={{ margin: 0, fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
-                                                {user.name}
-                                            </p>
-                                        </div>
-                                        <Link to="/profile" onClick={() => setShowProfileMenu(false)} style={dropdownItemStyle}>
-                                            <UserIcon /> <span>{t('profile') || 'My Account'}</span>
-                                        </Link>
-                                        <Link to="/settings" onClick={() => setShowProfileMenu(false)} style={dropdownItemStyle}>
-                                            <SettingsIcon /> <span>{t('settings') || 'Settings'}</span>
-                                        </Link>
-                                        <div style={{ borderTop: '1px solid var(--border-color)' }}>
-                                            <button onClick={handleLogout} style={{ ...dropdownItemStyle, color: '#ef4444' }}>
-                                                <LogoutIcon /> <span>{t('logout') || 'Logout'}</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
+                                        borderRadius: '50%',
+                                        cursor: 'pointer',
+                                        color: 'var(--text-primary)',
+                                        fontSize: '0.7rem',
+                                        fontWeight: 600
+                                    }}
+                                >
+                                    {i18n.language === 'en' ? 'AR' : 'EN'}
+                                </button>
+                                {/* Theme Toggle */}
+                                <button
+                                    onClick={toggleTheme}
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        width: '32px',
+                                        height: '32px',
+                                        padding: '4px',
+                                        background: 'transparent',
+                                        border: 'none',
+                                        borderRadius: '50%',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    <ThemeToggleIcon theme={theme} />
+                                </button>
                             </div>
-                        ) : (
-                            <Link to="/login" style={{ color: 'var(--primary-color)' }}>
-                                <UserIcon />
-                            </Link>
                         )}
 
                         {/* Hamburger Menu Button */}
@@ -551,19 +525,20 @@ const Navbar = () => {
                             }}
                             aria-label="Toggle menu"
                         >
-                            <div className={`hamburger-icon ${mobileMenuOpen ? 'open' : ''}`}>
-                                <span style={{ display: 'block', width: '22px', height: '2px', background: 'currentColor', transition: 'all 0.3s', borderRadius: '2px' }}></span>
-                                <span style={{ display: 'block', width: '22px', height: '2px', background: 'currentColor', transition: 'all 0.3s', borderRadius: '2px', marginTop: '5px' }}></span>
-                                <span style={{ display: 'block', width: '14px', height: '2px', background: 'currentColor', transition: 'all 0.3s', borderRadius: '2px', marginTop: '5px', marginLeft: 'auto' }}></span>
-                            </div>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
                         </button>
                     </div>
                 </div>
-            </nav>
+            </nav >
 
             {/* Mobile Navigation Overlay */}
-            <div
-                className={`mobile-nav-overlay ${mobileMenuOpen ? 'open' : ''}`}
+            < div
+                className={`mobile-nav-overlay ${mobileMenuOpen ? 'open' : ''}`
+                }
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
                     position: 'fixed',

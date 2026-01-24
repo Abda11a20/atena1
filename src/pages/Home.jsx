@@ -299,7 +299,6 @@ const Home = () => {
                             🔥 {t('exclusiveDeals') || 'Exclusive Deals & Offers'}
                         </h2>
 
-                        {/* Promo Cards Grid - 2 Cols on mobile */}
                         <div className="promo-cards-grid" style={{
                             display: 'grid',
                             gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
@@ -307,189 +306,99 @@ const Home = () => {
                             marginBottom: '2rem'
                         }}>
                             {/* Flash Sale Card */}
-                            <div style={{
+                            <div className="promo-card" style={{
                                 borderRadius: '16px',
-                                position: 'relative',
                                 overflow: 'hidden',
-                                height: '320px',
                                 cursor: 'pointer',
                                 transition: 'transform 0.3s, box-shadow 0.3s',
-                                boxShadow: '0 8px 25px rgba(0, 0, 0, 0.2)'
+                                boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                                border: '1px solid var(--border-color)',
+                                background: 'var(--surface-color)'
                             }}
                                 onMouseEnter={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(-8px) scale(1.02)';
-                                    e.currentTarget.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.3)';
+                                    e.currentTarget.style.transform = 'translateY(-5px)';
+                                    e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
                                 }}
                                 onMouseLeave={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                                    e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.2)';
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
                                 }}
                             >
-                                {/* Background Image */}
-                                <img
-                                    src="/assets/flash sale.png"
-                                    alt="Flash Sale"
-                                    style={{
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
-                                        width: '100%',
-                                        height: '100%',
-                                        objectFit: 'cover'
-                                    }}
-                                />
-                                {/* Gradient Overlay */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 40%, transparent 100%)'
-                                }}></div>
-                                {/* Text Content at Top */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    padding: '1.5rem',
-                                    zIndex: 2
-                                }}>
-                                    <h3 style={{
-                                        color: 'white',
-                                        fontSize: '1.5rem',
-                                        fontWeight: 'bold',
-                                        textAlign: 'center',
-                                        textShadow: '2px 2px 8px rgba(0,0,0,0.5)',
-                                        margin: 0
-                                    }}>
+                                <div style={{ height: '200px', overflow: 'hidden' }}>
+                                    <img
+                                        src="/assets/flash sale.png"
+                                        alt="Flash Sale"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                </div>
+                                <div style={{ padding: '0.75rem', textAlign: 'center' }}>
+                                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                                         {t('amazingDealsOffers')}
                                     </h3>
                                 </div>
                             </div>
 
                             {/* Discount Card */}
-                            <div style={{
+                            <div className="promo-card" style={{
                                 borderRadius: '16px',
-                                position: 'relative',
                                 overflow: 'hidden',
-                                height: '320px',
                                 cursor: 'pointer',
                                 transition: 'transform 0.3s, box-shadow 0.3s',
-                                boxShadow: '0 8px 25px rgba(0, 0, 0, 0.2)'
+                                boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                                border: '1px solid var(--border-color)',
+                                background: 'var(--surface-color)'
                             }}
                                 onMouseEnter={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(-8px) scale(1.02)';
-                                    e.currentTarget.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.3)';
+                                    e.currentTarget.style.transform = 'translateY(-5px)';
+                                    e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
                                 }}
                                 onMouseLeave={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                                    e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.2)';
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
                                 }}
                             >
-                                {/* Background Image */}
-                                <img
-                                    src="/assets/discount.png"
-                                    alt="Discount"
-                                    style={{
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
-                                        width: '100%',
-                                        height: '100%',
-                                        objectFit: 'cover'
-                                    }}
-                                />
-                                {/* Gradient Overlay */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 40%, transparent 100%)'
-                                }}></div>
-                                {/* Text Content at Top */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    padding: '1.5rem',
-                                    zIndex: 2
-                                }}>
-                                    <h3 style={{
-                                        color: 'white',
-                                        fontSize: '1.5rem',
-                                        fontWeight: 'bold',
-                                        textAlign: 'center',
-                                        textShadow: '2px 2px 8px rgba(0,0,0,0.5)',
-                                        margin: 0
-                                    }}>
+                                <div style={{ height: '200px', overflow: 'hidden' }}>
+                                    <img
+                                        src="/assets/discount.png"
+                                        alt="Discount"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                </div>
+                                <div style={{ padding: '0.75rem', textAlign: 'center' }}>
+                                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                                         {t('unrepeatedDiscounts')}
                                     </h3>
                                 </div>
                             </div>
 
                             {/* Limited Edition Card */}
-                            <div style={{
+                            <div className="promo-card" style={{
                                 borderRadius: '16px',
-                                position: 'relative',
                                 overflow: 'hidden',
-                                height: '320px',
                                 cursor: 'pointer',
                                 transition: 'transform 0.3s, box-shadow 0.3s',
-                                boxShadow: '0 8px 25px rgba(0, 0, 0, 0.2)'
+                                boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                                border: '1px solid var(--border-color)',
+                                background: 'var(--surface-color)'
                             }}
                                 onMouseEnter={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(-8px) scale(1.02)';
-                                    e.currentTarget.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.3)';
+                                    e.currentTarget.style.transform = 'translateY(-5px)';
+                                    e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
                                 }}
                                 onMouseLeave={(e) => {
-                                    e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                                    e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.2)';
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
                                 }}
                             >
-                                {/* Background Image */}
-                                <img
-                                    src="/assets/limeted.png"
-                                    alt="Limited Edition"
-                                    style={{
-                                        position: 'absolute',
-                                        top: 0,
-                                        left: 0,
-                                        width: '100%',
-                                        height: '100%',
-                                        objectFit: 'cover'
-                                    }}
-                                />
-                                {/* Gradient Overlay */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 40%, transparent 100%)'
-                                }}></div>
-                                {/* Text Content at Top */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    padding: '1.5rem',
-                                    zIndex: 2
-                                }}>
-                                    <h3 style={{
-                                        color: 'white',
-                                        fontSize: '1.5rem',
-                                        fontWeight: 'bold',
-                                        textAlign: 'center',
-                                        textShadow: '2px 2px 8px rgba(0,0,0,0.5)',
-                                        margin: 0
-                                    }}>
+                                <div style={{ height: '200px', overflow: 'hidden' }}>
+                                    <img
+                                        src="/assets/limeted.png"
+                                        alt="Limited Edition"
+                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                </div>
+                                <div style={{ padding: '0.75rem', textAlign: 'center' }}>
+                                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                                         {t('catchOpportunity')}
                                     </h3>
                                 </div>
@@ -526,7 +435,7 @@ const Home = () => {
                     </div>
                 ) : (
                     <>
-                        <div className="products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
+                        <div className="products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '1rem' }}>
                             {products.map((product) => (
                                 <ProductCard key={product._id} product={product} />
                             ))}
