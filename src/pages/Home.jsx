@@ -12,11 +12,13 @@ import ErrorState from '../components/common/ErrorState';
 import useProducts from '../hooks/useProducts';
 import useDebounce from '../hooks/useDebounce';
 import CouponSection from '../components/home/CouponSection';
+import { categoryColors } from '../utils/constants';
 
 // Import Category Images
 import kidsImg from '../assets/kids.png';
 import menImg from '../assets/mens clothes.png';
-import womenImg from '../assets/women clothes.png'; // Using one of the provided files
+import womenImg from '../assets/women clothes.png';
+import womensImg from '../assets/womens clothes.png'; // The 4th image
 
 // Map keywords to images
 const categoryImages = {
@@ -27,21 +29,11 @@ const categoryImages = {
     'man': menImg,
     'women': womenImg,
     'woman': womenImg,
-    'lady': womenImg,
+    'lady': womensImg, // Using the new image for variety
+    'girl': womensImg, // Using the new image for variety
     // Add more mappings if strictly needed, but text matching below covers most
 };
 
-// Category color palette
-const categoryColors = [
-    { bg: 'linear-gradient(135deg, #d49595 0%, #b87b7b 100%)', icon: '👗' },
-    { bg: 'linear-gradient(135deg, #eec0c0 0%, #d49595 100%)', icon: '👠' },
-    { bg: 'linear-gradient(135deg, #b87b7b 0%, #a66a6a 100%)', icon: '👜' },
-    { bg: 'linear-gradient(135deg, #f0e6e6 0%, #d49595 100%)', icon: '💍' },
-    { bg: 'linear-gradient(135deg, #eec0c0 0%, #b87b7b 100%)', icon: '👒' },
-    { bg: 'linear-gradient(135deg, #d49595 0%, #eec0c0 100%)', icon: '🧣' },
-    { bg: 'linear-gradient(135deg, #b87b7b 0%, #d49595 100%)', icon: '👓' },
-    { bg: 'linear-gradient(135deg, #fff0f0 0%, #d49595 100%)', icon: '🎀' },
-];
 
 const Home = () => {
     const { t } = useTranslation();
@@ -257,7 +249,8 @@ const Home = () => {
 
                                                 // Check for image match
                                                 if (lowerName.includes('kid') || lowerName.includes('baby')) matchedImage = kidsImg;
-                                                else if (lowerName.includes('women') || lowerName.includes('lady')) matchedImage = womenImg;
+                                                else if (lowerName.includes('womens') || lowerName.includes('lady') || lowerName.includes('girl')) matchedImage = womensImg;
+                                                else if (lowerName.includes('women')) matchedImage = womenImg;
                                                 else if (lowerName.includes('men') && !lowerName.includes('wo')) matchedImage = menImg;
 
                                                 if (matchedImage) {
@@ -432,9 +425,7 @@ const Home = () => {
                 </h2>
 
                 {staticDataLoading ? (
-                    <div className="loading-container">
-                        <div className="logo-loader"></div>
-                    </div>
+                    <LogoLoader />
                 ) : staticDataError ? (
                     <div style={{
                         minHeight: '50vh',

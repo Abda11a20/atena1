@@ -3,7 +3,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
-import Loading from '../components/common/Loading';
+import LogoLoader from '../components/common/LogoLoader';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -115,7 +115,7 @@ const Cart = () => {
     }
 
     if (loading && (!cartItems || cartItems.length === 0)) {
-        return <div className="container" style={{ padding: '4rem 0' }}><Loading text={t('loadingCart') || 'Loading cart...'} /></div>;
+        return <div className="container" style={{ padding: '4rem 0' }}><LogoLoader /></div>;
     }
 
     if (!cartItems || cartItems.length === 0) {
@@ -266,7 +266,7 @@ const Cart = () => {
                                             </div>
                                         </div>
                                         <div style={{ textAlign: 'right' }}>
-                                            <div style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--primary-color)' }}>
+                                            <div className="price-tag" style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--primary-color)' }}>
                                                 {price.toFixed(2)} EGP
                                             </div>
                                         </div>
@@ -450,6 +450,62 @@ const Cart = () => {
                     @media (max-width: 900px) {
                         .cart-grid {
                             grid-template-columns: 1fr !important;
+                        }
+                    }
+                    
+                    @media (max-width: 600px) {
+                        /* Prevent horizontal overflow */
+                        body {
+                            overflow-x: hidden;
+                        }
+
+                        .container {
+                            width: 95% !important;
+                        }
+                        
+                        .cart-grid {
+                            gap: 1.25rem !important;
+                        }
+
+                        /* Compact Cart Items */
+                        .shiny-card {
+                            padding: 1rem !important;
+                            gap: 0.8rem !important;
+                            border-radius: 12px !important;
+                        }
+                        
+                        /* Reduce Image Size */
+                        .shiny-card > a {
+                            width: 80px !important;
+                            height: 80px !important;
+                            flex: 0 0 80px !important;
+                        }
+                        
+                        /* Typography Adjustments */
+                        .shiny-card h3 {
+                            font-size: 1rem !important;
+                            margin-bottom: 0.25rem !important;
+                        }
+                        
+                        .shiny-card .price-tag {
+                            font-size: 1.1rem !important;
+                        }
+
+                        /* Compact Quantity Controls */
+                        .quantity-btn {
+                            width: 26px !important;
+                            height: 26px !important;
+                        }
+
+                        /* Compact Order Summary */
+                        .shiny-summary {
+                            padding: 1.25rem !important;
+                            border-radius: 18px !important;
+                        }
+                        
+                        .shiny-summary h2 {
+                            font-size: 1.3rem !important;
+                            margin-bottom: 1rem !important;
                         }
                     }
                 `}

@@ -106,6 +106,7 @@ const ProductCard = ({ product }) => {
                         }}
                         onMouseEnter={(e) => e.target.style.transform = 'scale(1.1)'}
                         onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+                        loading="lazy"
                     />
                     {discount > 0 && (
                         <div style={{

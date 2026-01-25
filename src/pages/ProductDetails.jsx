@@ -3,7 +3,8 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
-import Loading from '../components/common/Loading';
+import LogoLoader from '../components/common/LogoLoader';
+import ProductCard from '../components/common/ProductCard';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
@@ -173,7 +174,7 @@ const ProductDetails = () => {
 
     const allSizes = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 
-    if (loading) return <div className="container"><Loading text={t('loading') || 'Loading...'} /></div>;
+    if (loading) return <div className="container" style={{ padding: '4rem 0' }}><LogoLoader /></div>;
     if (!product) return <div className="container" style={{ padding: '2rem' }}>{t('productNotFound') || 'Product not found'}</div>;
 
     const mainImage = product.Images?.[0]?.secure_url || product.imageCover || 'https://placehold.co/400x500?text=No+Image';
@@ -592,46 +593,17 @@ const ProductDetails = () => {
                         <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '1rem' }}>
                             🔥 {t('youMightAlsoLike') || 'You might also like'}
                         </h2>
-                        <div className="suggested-products-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
+                        <div className="suggested-products-scroll" style={{
+                            display: 'flex',
+                            gap: '1rem',
+                            overflowX: 'auto',
+                            paddingBottom: '1rem',
+                            scrollBehavior: 'smooth'
+                        }}>
                             {suggestedProducts.map(p => (
-                                <Link key={p._id} to={`/product/${p._id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                                    <Card style={{ padding: 0, overflow: 'hidden', transition: 'transform 0.2s' }}
-                                        onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-4px)'}
-                                        onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-                                    >
-                                        <div style={{ height: '180px', background: '#f8f9fa', position: 'relative' }}>
-                                            <img src={getProductImage(p)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                            {p.discount > 0 && (
-                                                <span style={{
-                                                    position: 'absolute',
-                                                    top: '8px',
-                                                    right: '8px',
-                                                    background: '#cc0c39',
-                                                    color: 'white',
-                                                    padding: '0.15rem 0.4rem',
-                                                    borderRadius: '10px',
-                                                    fontSize: '0.7rem',
-                                                    fontWeight: 'bold'
-                                                }}>
-                                                    -{p.discount}%
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div style={{ padding: '0.75rem' }}>
-                                            <h3 style={{ fontSize: '0.9rem', marginBottom: '0.4rem', height: '2.4em', overflow: 'hidden', textTransform: 'capitalize' }}>
-                                                {p.name}
-                                            </h3>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                                                <span style={{ fontWeight: 600, color: 'var(--primary-color)' }}>EGP {p.finalPrice || p.price}</span>
-                                                {p.discount > 0 && (
-                                                    <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textDecoration: 'line-through' }}>
-                                                        EGP {p.price}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </Card>
-                                </Link>
+                                <div key={p._id} style={{ minWidth: '200px', maxWidth: '200px' }}>
+                                    <ProductCard product={p} />
+                                </div>
                             ))}
                         </div>
                     </div>
@@ -694,8 +666,8 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
     const avgRating = reviews.length ? (reviews.reduce((sum, r) => sum + r.rate, 0) / reviews.length).toFixed(1) : '0.0';
 
     return (
-        <div className="reviews-layout" style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '2rem' }}>
-            {/* Left - Rating Summary */}
+        <div className="reviews-layout" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            {/* Rating Summary */}
             <div>
                 <h3 style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '1rem' }}>{t('customerReviews') || 'Customer Reviews'}</h3>
                 {reviews.length > 0 ? (
@@ -728,71 +700,82 @@ const ReviewsSection = ({ productId, reviews, fetchReviews }) => {
                 )}
             </div>
 
-            {/* Right - Reviews List */}
+            {/* Write Review Form */}
+            {user ? (
+                <Card style={{ padding: '1.5rem', border: '1px solid var(--border-color)' }}>
+                    <h3 style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>{t('writeReview') || 'Write a Review'}</h3>
+                    <form onSubmit={handleSubmit}>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Rating</label>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                {[1, 2, 3, 4, 5].map(star => (
+                                    <button key={star} type="button" onClick={() => setNewReview({ ...newReview, rate: star })} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+                                        <div style={{ transform: 'scale(1.5)', margin: '0.2rem' }}>
+                                            <StarIcon filled={star <= newReview.rate} />
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Comment</label>
+                            <textarea
+                                value={newReview.comment}
+                                onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
+                                placeholder={t('reviewPlaceholder') || "What did you like or dislike?"}
+                                style={{ width: '100%', padding: '0.8rem', borderRadius: '10px', border: '1px solid var(--border-color)', minHeight: '100px', fontFamily: 'inherit', fontSize: '0.95rem' }}
+                            />
+                        </div>
+                        <Button type="submit" loading={submitting} style={{ width: '100%' }}>{t('submitReview') || 'Submit Review'}</Button>
+                    </form>
+                </Card>
+            ) : (
+                <Card style={{ textAlign: 'center', padding: '1.5rem' }}>
+                    <p style={{ marginBottom: '1rem' }}>{t('loginToReview') || 'Please login to write a review'}</p>
+                    <Link to="/login"><Button>{t('login') || 'Login'}</Button></Link>
+                </Card>
+            )}
+
+            {/* Reviews List */}
             <div>
-                {reviews.length === 0 ? (
-                    <Card style={{ textAlign: 'center', padding: '1.5rem' }}>
-                        <p style={{ color: 'var(--text-secondary)' }}>{t('noReviewsYet') || 'No reviews yet. Be the first!'}</p>
-                    </Card>
-                ) : (
+                {reviews.length > 0 && (
                     <div style={{ marginBottom: '1.5rem' }}>
+                        <h3 style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>{t('latestReviews') || 'Latest Reviews'}</h3>
                         {reviews.map(review => (
-                            <div key={review._id} style={{ paddingBottom: '1rem', marginBottom: '1rem', borderBottom: '1px solid var(--border-color)' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
-                                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'linear-gradient(135deg, #d49595, #b87b7b)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.75rem', fontWeight: 600 }}>
+                            <div key={review._id} style={{ padding: '1.5rem', marginBottom: '1rem', border: '1px solid var(--border-color)', borderRadius: '12px', background: 'var(--surface-color)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '0.8rem' }}>
+                                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'linear-gradient(135deg, #d49595, #b87b7b)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.9rem', fontWeight: 600 }}>
                                         {getUserName(review).charAt(0).toUpperCase()}
                                     </div>
-                                    <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{getUserName(review)}</span>
+                                    <div>
+                                        <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>{getUserName(review)}</div>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                                            <div style={{ display: 'flex' }}>
+                                                {[1, 2, 3, 4, 5].map(i => <StarIcon key={i} filled={i <= review.rate} />)}
+                                            </div>
+                                            <span>•</span>
+                                            <span>{new Date(review.createdAt || Date.now()).toLocaleDateString(i18n.language === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div style={{ display: 'flex', marginBottom: '0.3rem' }}>
-                                    {[1, 2, 3, 4, 5].map(i => <StarIcon key={i} filled={i <= review.rate} />)}
-                                </div>
-                                <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
-                                    {new Date(review.createdAt || Date.now()).toLocaleDateString(i18n.language === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
-                                    {' | '}<span style={{ color: '#c45500' }}>{t('verifiedPurchase') || 'Verified Purchase'}</span>
-                                </div>
+
                                 {review.comment && (
-                                    <p style={{ color: 'var(--text-primary)', lineHeight: 1.5, fontSize: '0.9rem', marginBottom: '0.5rem' }}>{review.comment}</p>
+                                    <p style={{ color: 'var(--text-primary)', lineHeight: 1.6, fontSize: '0.95rem', margin: '0 0 0.5rem' }}>{review.comment}</p>
                                 )}
-                                {(user && (user._id === review.user?._id || user.role === 'admin')) && (
-                                    <button onClick={() => handleDelete(review._id)} style={{ color: 'var(--error-color)', background: 'none', border: 'none', fontSize: '0.75rem', cursor: 'pointer' }}>Delete</button>
-                                )}
+
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <div style={{ fontSize: '0.8rem', color: '#c45500', fontWeight: 500 }}>
+                                        {t('verifiedPurchase') || 'Verified Purchase'}
+                                    </div>
+                                    {(user && (user._id === review.user?._id || user.role === 'admin')) && (
+                                        <button onClick={() => handleDelete(review._id)} style={{ color: '#ef4444', background: 'none', border: 'none', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 500 }}>
+                                            {t('delete') || 'Delete'}
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         ))}
                     </div>
-                )}
-
-                {user ? (
-                    <Card style={{ maxWidth: '500px', padding: '1rem' }}>
-                        <h3 style={{ marginBottom: '0.75rem', fontSize: '1rem' }}>{t('writeReview') || 'Write a Review'}</h3>
-                        <form onSubmit={handleSubmit}>
-                            <div style={{ marginBottom: '0.75rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.3rem', fontWeight: 500, fontSize: '0.9rem' }}>Rating</label>
-                                <div style={{ display: 'flex', gap: '0.3rem' }}>
-                                    {[1, 2, 3, 4, 5].map(star => (
-                                        <button key={star} type="button" onClick={() => setNewReview({ ...newReview, rate: star })} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-                                            <StarIcon filled={star <= newReview.rate} />
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                            <div style={{ marginBottom: '0.75rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.3rem', fontWeight: 500, fontSize: '0.9rem' }}>Comment</label>
-                                <textarea
-                                    value={newReview.comment}
-                                    onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
-                                    placeholder="What did you like or dislike?"
-                                    style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--border-color)', minHeight: '80px', fontFamily: 'inherit', fontSize: '0.9rem' }}
-                                />
-                            </div>
-                            <Button type="submit" loading={submitting} style={{ fontSize: '0.9rem' }}>Submit Review</Button>
-                        </form>
-                    </Card>
-                ) : (
-                    <Card style={{ maxWidth: '500px', textAlign: 'center', padding: '1.5rem' }}>
-                        <p style={{ marginBottom: '0.75rem' }}>Please login to write a review</p>
-                        <Link to="/login"><Button>Login</Button></Link>
-                    </Card>
                 )}
             </div>
         </div>

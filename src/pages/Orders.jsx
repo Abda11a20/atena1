@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import api from '../services/api';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
-import Loading from '../components/common/Loading';
+import LogoLoader from '../components/common/LogoLoader';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -95,7 +95,7 @@ const Orders = () => {
     }
 
     if (loading) {
-        return <div className="container"><Loading text={t('loading') || 'Loading orders...'} /></div>;
+        return <div className="container" style={{ padding: '4rem 0' }}><LogoLoader /></div>;
     }
 
     if (orders.length === 0) {

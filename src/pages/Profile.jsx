@@ -204,7 +204,7 @@ const Profile = () => {
                 )}
 
                 {/* Profile Card */}
-                <Card style={{ border: '1px solid var(--border-color)', marginBottom: '1.5rem' }}>
+                <Card className="shiny-card" style={{ border: '1px solid var(--border-color)', marginBottom: '1.5rem' }}>
                     {/* Profile Header */}
                     <div style={{
                         display: 'flex',
@@ -480,7 +480,7 @@ const Profile = () => {
                 </Card>
 
                 {/* Quick Links */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
+                <div className="profile-quick-links" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
                     <Link to="/orders" style={{ textDecoration: 'none' }}>
                         <Card style={{
                             border: '1px solid var(--border-color)',
@@ -589,6 +589,60 @@ const Profile = () => {
                     </Link>
                 </div>
             </div>
+
+            {/* Responsive Styles Injection */}
+            <style>
+                {`
+                        @media (max-width: 700px) {
+                            /* Prevent Overflow */
+                            body {
+                                overflow-x: hidden;
+                            }
+                            
+                            .container {
+                                width: 95% !important; 
+                                padding: 1.5rem 0 !important;
+                            }
+
+                            /* Compact Profile Header */
+                            .shiny-card > div:first-child {
+                                flex-direction: column !important;
+                                text-align: center !important;
+                                gap: 1rem !important;
+                                padding-bottom: 1rem !important;
+                                margin-bottom: 1rem !important;
+                            }
+                            
+                            /* Resize Avatar */
+                            .shiny-avatar {
+                                width: 70px !important;
+                                height: 70px !important;
+                                font-size: 1.5rem !important;
+                                margin-bottom: 0.5rem !important;
+                            }
+                            
+                            .shiny-card h2 {
+                                font-size: 1.3rem !important;
+                            }
+                            
+                            /* Stack Quick Links */
+                            .profile-quick-links {
+                                grid-template-columns: 1fr !important;
+                                gap: 0.8rem !important;
+                            }
+
+                            /* Compact Cards */
+                            .profile-grid {
+                                grid-template-columns: 1fr !important;
+                                gap: 0.8rem !important;
+                            }
+                            
+                            .profile-grid > div {
+                                padding: 0.8rem !important;
+                            }
+                        }
+                    `}
+            </style>
         </div>
     );
 };
