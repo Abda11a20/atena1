@@ -228,20 +228,19 @@ const Navbar = () => {
     return (
         <>
             <nav className="glass" style={{ padding: '0.6rem 1rem', position: 'sticky', top: 0, zIndex: 100 }}>
-                <div className="container flex items-center" style={{ gap: '1rem' }}>
+                <div className="container flex items-center navbar-inner" style={{ gap: '0.5rem', justifyContent: 'space-between' }}>
                     {/* Logo */}
                     <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', flexShrink: 0 }}>
                         <img
                             src="/assets/logo.jpg"
                             alt="Atena Logo"
                             style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }}
-
                         />
-                        <span style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>Atena</span>
+                        <span className="logo-text" style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>Atena</span>
                     </Link>
 
-                    {/* Search */}
-                    <div className="search-container" style={{ flexGrow: 1, display: 'flex', justifyContent: 'center', width: '100%' }}>
+                    {/* Search - Maximize width on mobile */}
+                    <div className="search-container" style={{ flexGrow: 1, display: 'flex', justifyContent: 'center', margin: '0 0.5rem' }}>
                         <SearchInput />
                     </div>
 
@@ -460,55 +459,8 @@ const Navbar = () => {
                         )}
                     </div>
 
-                    {/* Mobile Navigation Elements */}
+                    {/* Mobile Navigation Elements (Just Burger Now) */}
                     <div className="flex items-center show-mobile-flex" style={{ gap: '0.4rem', flexShrink: 0 }}>
-
-                        {/* Profile Icon (Mobile) - Opens Profile Menu directly or Login if guest */}
-                        {!user && (
-                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                                {/* Language Toggle */}
-                                <button
-                                    onClick={toggleLanguage}
-                                    style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        width: '32px',
-                                        height: '32px',
-                                        padding: 0,
-                                        background: 'var(--surface-color)',
-                                        border: '1px solid var(--border-color)',
-                                        borderRadius: '50%',
-                                        cursor: 'pointer',
-                                        color: 'var(--text-primary)',
-                                        fontSize: '0.7rem',
-                                        fontWeight: 600
-                                    }}
-                                >
-                                    {i18n.language === 'en' ? 'AR' : 'EN'}
-                                </button>
-                                {/* Theme Toggle */}
-                                <button
-                                    onClick={toggleTheme}
-                                    style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        width: '32px',
-                                        height: '32px',
-                                        padding: '4px',
-                                        background: 'transparent',
-                                        border: 'none',
-                                        borderRadius: '50%',
-                                        cursor: 'pointer'
-                                    }}
-                                >
-                                    <ThemeToggleIcon theme={theme} />
-                                </button>
-                            </div>
-                        )}
-
-                        {/* Hamburger Menu Button */}
                         <button
                             className="hamburger-menu"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -537,7 +489,7 @@ const Navbar = () => {
             </nav >
 
             {/* Mobile Navigation Overlay */}
-            < div
+            <div
                 className={`mobile-nav-overlay ${mobileMenuOpen ? 'open' : ''}`
                 }
                 onClick={() => setMobileMenuOpen(false)}
@@ -607,6 +559,52 @@ const Navbar = () => {
 
                 {/* Mobile Nav Items */}
                 <div style={{ padding: '1rem' }}>
+
+                    {/* Language & Theme for Mobile (Refined) */}
+                    <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', justifyContent: 'center', paddingBottom: '1rem', borderBottom: '1px solid var(--border-color)' }}>
+                        <button
+                            onClick={toggleLanguage}
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: '40px',
+                                height: '40px',
+                                background: 'var(--surface-color)',
+                                border: '1px solid var(--border-color)',
+                                borderRadius: '50%',
+                                cursor: 'pointer',
+                                color: 'var(--text-primary)',
+                                fontSize: '1.2rem',
+                                fontWeight: 'bold',
+                                fontFamily: i18n.language === 'en' ? "'Amiri', serif" : "'Inter', sans-serif", // Arabic font for 'ع'
+                                boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
+                            }}
+                            title={i18n.language === 'en' ? 'التحويل للعربية' : 'Switch to English'}
+                        >
+                            {i18n.language === 'en' ? 'ع' : 'E'}
+                        </button>
+                        <button
+                            onClick={toggleTheme}
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: '40px',
+                                height: '40px',
+                                background: 'var(--surface-color)',
+                                border: '1px solid var(--border-color)',
+                                borderRadius: '50%',
+                                cursor: 'pointer',
+                                color: 'var(--text-primary)',
+                                boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
+                            }}
+                            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                        >
+                            <ThemeToggleIcon theme={theme} />
+                        </button>
+                    </div>
+
                     {/* Products link - Always visible */}
                     <Link
                         to="/"

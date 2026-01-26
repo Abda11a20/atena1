@@ -301,3 +301,45 @@ body[dir="rtl"] {
   /* Galaxy Gradient */
   box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
 }
+
+/* Responsive Order Details Layout */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .desktop-nav-item {
+    display: none !important;
+  }
+
+  .show-mobile-flex {
+    display: flex !important;
+  }
+
+  .logo-text {
+    font-size: 1rem !important;
+  }
+
+  @media (max-width: 380px) {
+    .logo-text {
+      display: none !important;
+    }
+  }
+}
+
+@media (min-width: 901px) {
+  .desktop-nav-item {
+    display: flex !important;
+  }
+
+  .show-mobile-flex {
+    display: none !important;
+  }
+}

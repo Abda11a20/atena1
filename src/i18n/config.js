@@ -286,6 +286,13 @@ const resources = {
       "addCoupon": "Add Coupon",
       "editCoupon": "Edit Coupon",
       "deleteCoupon": "Delete Coupon",
+      "manageProductsDesc": "Add, edit, or remove products",
+      "addProductDesc": "Create a new product listing",
+      "manageCategoriesDesc": "Organize products into categories",
+      "manageCouponsDesc": "Create discount codes & deals",
+      "globalDiscountDesc": "Apply store-wide sales",
+      "welcomeAdmin": "Welcome back, {{name}}! Ready to manage your store?",
+      "access": "Access",
 
       // Product Management
       "productName": "Product Name",
@@ -304,6 +311,11 @@ const resources = {
 
       // Category Management
       "categoryName": "Category Name",
+      "categoryName": "Category Name",
+      "newCategoryName": "New Category Name",
+      "enterCategoryName": "Enter category name",
+      "noCategories": "No categories found",
+      "categoryAdded": "Category added successfully",
       "categoryImage": "Category Image",
       "saveCategory": "Save Category",
       "categorySaved": "Category saved successfully",
@@ -620,6 +632,13 @@ const resources = {
       "addCoupon": "إنشاء كوبون جديد",
       "editCoupon": "تعديل كوبون",
       "deleteCoupon": "إيقاف كوبون",
+      "manageProductsDesc": "إضافة، تعديل، أو حذف المنتجات",
+      "addProductDesc": "إدراج منتج جديد في المتجر",
+      "manageCategoriesDesc": "تنظيم المنتجات في تصنيفات",
+      "manageCouponsDesc": "إنشاء أكواد خصم وعروض",
+      "globalDiscountDesc": "تطبيق خصومات شاملة على المتجر",
+      "welcomeAdmin": "مرحباً {{name}}! هل أنت مستعد لإدارة متجرك؟",
+      "access": "دخول",
 
       // Product Management
       "productName": "اسم المنتج",
@@ -638,6 +657,11 @@ const resources = {
 
       // Category Management
       "categoryName": "اسم التصنيف",
+      "categoryName": "اسم التصنيف",
+      "newCategoryName": "اسم التصنيف الجديد",
+      "enterCategoryName": "أدخل اسم التصنيف",
+      "noCategories": "لا توجد تصنيفات بعد",
+      "categoryAdded": "تم إضافة التصنيف بنجاح",
       "categoryImage": "صورة تعبيرية",
       "saveCategory": "حفظ التصنيف",
       "categorySaved": "تم الحفظ بنجاح",

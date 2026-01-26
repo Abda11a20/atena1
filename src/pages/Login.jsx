@@ -46,7 +46,7 @@ const HomeIcon = () => (
 const Login = () => {
     const { login } = useAuth();
     const navigate = useNavigate();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const [formData, setFormData] = useState({ email: '', password: '' });
     const [error, setError] = useState('');
@@ -58,14 +58,26 @@ const Login = () => {
         setError('');
         setLoading(true);
         try {
-            const success = await login(formData.email, formData.password);
-            if (success) {
-                navigate('/');
+            const userData = await login(formData.email, formData.password);
+            if (userData) {
+                // Check if user is admin
+                if (userData.role === 'admin' || userData.role === 'ADMIN' || userData.isAdmin) {
+                    navigate('/admin');
+                } else {
+                    navigate('/');
+                }
             } else {
                 setError('Invalid credentials');
             }
         } catch (err) {
-            setError(err.response?.data?.message || 'Login failed');
+            let msg = err.response?.data?.message || 'Login failed';
+            // Sanitize technical timeout/database errors
+            if (msg.includes('buffering timed out') || msg.includes('Operation') || msg.includes('timeout')) {
+                msg = i18n.language === 'ar'
+                    ? 'عذراً، الخادم مشغول حالياً. يرجى المحاولة مرة أخرى بعد قليل.'
+                    : 'Sorry, the server is currently busy. Please try again in a moment.';
+            }
+            setError(msg);
         } finally {
             setLoading(false);
         }

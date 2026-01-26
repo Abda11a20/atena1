@@ -5,6 +5,7 @@ import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
+import LogoLoader from '../components/common/LogoLoader';
 
 const OrderDetails = () => {
     const { t } = useTranslation();
@@ -53,7 +54,7 @@ const OrderDetails = () => {
     }
 
     if (loading) {
-        return <div className="container" style={{ padding: '2rem' }}>{t('loading') || 'Loading...'}</div>;
+        return <LogoLoader />;
     }
 
     if (!order) {
@@ -78,7 +79,7 @@ const OrderDetails = () => {
                 <h1 style={{ margin: 0 }}>{t('orderDetails') || 'Order Details'}</h1>
             </div>
 
-            <div className="grid" style={{ gridTemplateColumns: '1fr 350px', gap: '2rem', alignItems: 'start' }}>
+            <div className="order-layout">
                 {/* Order Info */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     {/* Status Card */}

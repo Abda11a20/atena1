@@ -19,7 +19,9 @@ export const AuthProvider = ({ children }) => {
             try {
                 const { data } = await api.get('/auth/profile');
                 // Backend returns: { data: user } or { user: {...} }
-                setUser(data.data || data.user || data);
+                const userData = data.data || data.user || data;
+                setUser(userData);
+                return userData;
             } catch (error) {
                 // Only log if it's not a 401/404 (expected when not logged in)
                 if (error.response?.status !== 401 && error.response?.status !== 404) {
@@ -30,6 +32,7 @@ export const AuthProvider = ({ children }) => {
             }
         }
         setLoading(false);
+        return null;
     };
 
     const login = async (email, password) => {
@@ -39,12 +42,13 @@ export const AuthProvider = ({ children }) => {
             localStorage.setItem('token', data.token);
             // Fetch user profile immediately or use data.user if provided
             // Assuming login response might have user info, if not, fetch profile
-            if (data.user) {
-                setUser(data.user);
+            let loggedInUser = data.user;
+            if (loggedInUser) {
+                setUser(loggedInUser);
             } else {
-                await checkUserLoggedIn();
+                loggedInUser = await checkUserLoggedIn();
             }
-            return true;
+            return loggedInUser || true;
         }
         return false;
     };

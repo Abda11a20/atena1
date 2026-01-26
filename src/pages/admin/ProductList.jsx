@@ -4,6 +4,7 @@ import Card from '../../components/common/Card';
 import Button from '../../components/common/Button';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import LogoLoader from '../../components/common/LogoLoader';
 
 const ProductList = () => {
     const { t } = useTranslation();
@@ -45,7 +46,7 @@ const ProductList = () => {
     };
 
     if (loading) {
-        return <div className="container" style={{ padding: '2rem' }}>Loading...</div>;
+        return <div className="container" style={{ height: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><LogoLoader /></div>;
     }
 
     return (

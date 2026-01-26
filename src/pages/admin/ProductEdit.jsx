@@ -5,6 +5,7 @@ import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
 import { useTranslation } from 'react-i18next';
+import LogoLoader from '../../components/common/LogoLoader';
 
 const ProductEdit = () => {
     const { id } = useParams();
@@ -108,7 +109,7 @@ const ProductEdit = () => {
     };
 
     if (loading) {
-        return <div className="container" style={{ padding: '2rem' }}>Loading...</div>;
+        return <div className="container" style={{ height: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><LogoLoader /></div>;
     }
 
     return (

@@ -68,7 +68,7 @@ const CategoryManager = () => {
     };
 
     const handleDelete = async (id) => {
-        if (!window.confirm(t('confirmDelete') || "Delete category?")) return;
+        if (!window.confirm(t('confirmDeleteCategory') || "Delete category?")) return;
         try {
             await api.delete(`/category/${id}`);
             fetchCategories();
