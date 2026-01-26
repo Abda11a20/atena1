@@ -4,7 +4,7 @@ import api from '../services/api';
 import Card from '../components/common/Card';
 import ProductCard from '../components/common/ProductCard';
 import Button from '../components/common/Button';
-import Loading from '../components/common/Loading';
+import LogoLoader from '../components/common/LogoLoader';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -103,7 +103,7 @@ const CategoryProducts = () => {
             </div>
 
             {loading ? (
-                <Loading text={t('loadingProducts') || 'Loading products...'} />
+                <LogoLoader />
             ) : products.length === 0 ? (
                 <Card style={{ textAlign: 'center', padding: '3rem' }}>
                     <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>📦</div>
@@ -116,7 +116,7 @@ const CategoryProducts = () => {
                 </Card>
             ) : (
                 <>
-                    <div className="products-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
+                    <div className="products-grid">
                         {products.slice(0, visibleProducts).map((product) => (
                             <ProductCard key={product._id} product={product} />
                         ))}
